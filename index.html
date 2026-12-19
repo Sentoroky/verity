@@ -880,6 +880,270 @@ h1 {
   #modal .social-link { min-height: 94px; }
 }
 
+
+
+/* Interactive 3D character gallery */
+.model-lab {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);
+  gap:0;
+  padding:13px;
+  overflow:hidden;
+  border-color:rgba(215,187,141,.2);
+  background:linear-gradient(145deg,rgba(35,28,21,.96),rgba(19,15,12,.98));
+}
+.model-stage {
+  min-height:440px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(215,187,141,.13);
+  border-radius:13px;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(190,137,72,.19),transparent 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(99,66,38,.16),transparent 55%),
+    linear-gradient(160deg,#201910,#120f0c 75%);
+}
+.model-stage:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.22;
+  background-image:linear-gradient(rgba(215,187,141,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(215,187,141,.11) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 78%);
+}
+#verity3dCanvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:grab;
+  touch-action:none;
+  outline:none;
+}
+#verity3dCanvas:active { cursor:grabbing; }
+.model-stage-top {
+  position:absolute;
+  z-index:2;
+  left:17px;
+  right:17px;
+  top:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  pointer-events:none;
+  color:#b79c77;
+  font-size:.62rem;
+  font-weight:800;
+  letter-spacing:1.55px;
+}
+.model-stage-status {
+  color:#8f806b;
+  font-size:.57rem;
+  letter-spacing:1.2px;
+}
+.model-stage-hint {
+  position:absolute;
+  z-index:2;
+  bottom:17px;
+  left:17px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#a9977d;
+  font-size:.73rem;
+  pointer-events:none;
+}
+.model-drag-icon {
+  width:23px;
+  height:23px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(215,187,141,.22);
+  border-radius:50%;
+  color:#d5b98e;
+  font-size:1rem;
+}
+.model-reset {
+  position:absolute;
+  z-index:2;
+  right:15px;
+  bottom:14px;
+  padding:8px 11px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid rgba(215,187,141,.17);
+  border-radius:9px;
+  background:rgba(19,15,11,.62);
+  color:#c8b18d;
+  font:inherit;
+  font-size:.69rem;
+  cursor:pointer;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.model-reset:hover {
+  background:rgba(72,52,31,.72);
+  border-color:rgba(215,187,141,.38);
+  transform:translateY(-1px);
+}
+.model-details-panel {
+  min-width:0;
+  padding:22px 22px 18px 25px;
+  display:flex;
+  flex-direction:column;
+}
+.model-counter {
+  color:#a8885e;
+  font-size:.65rem;
+  font-weight:800;
+  letter-spacing:1.8px;
+}
+.model-current-name {
+  margin:12px 0 5px;
+  color:#eee0ca;
+  font-size:1.5rem;
+  line-height:1.25;
+  font-weight:800;
+  letter-spacing:.015em;
+}
+.model-current-tag {
+  color:#c2a77e;
+  font-size:.73rem;
+  letter-spacing:.35px;
+}
+.model-current-desc {
+  margin:18px 0 17px;
+  color:#b9aa96;
+  font-size:.85rem;
+  line-height:1.75;
+}
+.model-spec {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:12px 13px;
+  border:1px solid rgba(215,187,141,.12);
+  border-radius:10px;
+  background:rgba(215,187,141,.035);
+}
+.model-spec span {
+  color:#9a8364;
+  font-size:.6rem;
+  font-weight:800;
+  letter-spacing:1.35px;
+}
+.model-spec strong {
+  color:#d6c5ac;
+  font-size:.78rem;
+  line-height:1.5;
+  font-weight:600;
+}
+.model-details-btn {
+  margin-top:12px;
+  padding:11px 13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border:1px solid rgba(215,187,141,.21);
+  border-radius:10px;
+  background:rgba(215,187,141,.065);
+  color:#e4d3b8;
+  font:inherit;
+  font-size:.75rem;
+  cursor:pointer;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.model-details-btn:hover {
+  background:rgba(215,187,141,.12);
+  border-color:rgba(215,187,141,.4);
+  transform:translateY(-1px);
+}
+.model-details-btn span { color:#bf9d6c;font-size:1rem; }
+.model-selector-heading {
+  margin:22px 0 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  color:#a98d65;
+  font-size:.61rem;
+  font-weight:800;
+  letter-spacing:1.4px;
+}
+.model-selector-heading span:last-child {
+  color:#796a56;
+  font-size:.56rem;
+  letter-spacing:1px;
+}
+.model-selector {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+}
+.model-choice {
+  min-width:0;
+  padding:9px 10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(215,187,141,.13);
+  border-radius:9px;
+  background:rgba(12,10,8,.35);
+  color:#b9aa96;
+  font:inherit;
+  font-size:.72rem;
+  text-align:left;
+  cursor:pointer;
+  transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease;
+}
+.model-choice:hover {
+  transform:translateY(-1px);
+  border-color:rgba(215,187,141,.3);
+  color:#eee0ca;
+}
+.model-choice.active {
+  border-color:rgba(215,187,141,.43);
+  background:rgba(190,144,88,.13);
+  color:#f0dfc5;
+  box-shadow:0 0 0 1px rgba(215,187,141,.045) inset;
+}
+.model-choice-swatch {
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+  border-radius:50%;
+  background:var(--swatch);
+  box-shadow:0 0 10px color-mix(in srgb,var(--swatch),transparent 50%);
+}
+.model-choice-label {
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+@media(max-width:850px) {
+  .model-lab { grid-template-columns:1fr; }
+  .model-stage { min-height:380px; }
+  .model-details-panel { padding:20px 10px 10px; }
+  .model-selector { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+  .model-lab { padding:9px; }
+  .model-stage { min-height:330px; }
+  .model-stage-top { left:12px;right:12px;top:12px;font-size:.57rem; }
+  .model-stage-hint { left:12px;bottom:13px;font-size:.65rem; }
+  .model-reset { right:10px;bottom:10px;padding:7px 8px; }
+  .model-reset span { display:none; }
+  .model-details-panel { padding:19px 6px 7px; }
+  .model-selector { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
 </style>
 </head>
 <body>
@@ -1019,7 +1283,27 @@ h1 {
 <a class="author panel author-link" href="https://www.youtube.com/@Twixxel_lesgo" target="_blank" rel="noopener noreferrer"><strong>Twixxel ↗</strong><small>Участник серии</small><p>Друг ThatMob, который появляется в истории.</p></a>
 </div></section>
 
-<section class="section" id="forms"><div class="section-head"><h2 class="section-title">Формы и варианты</h2><p class="section-sub">Выбери персонажа, чтобы открыть карточку</p></div><div class="variants" id="variants"></div></section>
+<section class="section" id="forms">
+<div class="section-head"><h2 class="section-title">3D модели</h2><p class="section-sub">Выбери персонажа и вращай его мышью или пальцем</p></div>
+<div class="model-lab panel">
+  <div class="model-stage" id="modelStage">
+    <div class="model-stage-top"><span>VERITY / 3D ARCHIVE</span><span class="model-stage-status" id="modelStageStatus">INTERACTIVE VIEW</span></div>
+    <canvas id="verity3dCanvas" aria-label="Интерактивная трёхмерная модель персонажа. Перетаскивай, чтобы вращать."></canvas>
+    <div class="model-stage-hint"><span class="model-drag-icon">↔</span> Зажми и перетаскивай, чтобы вращать</div>
+    <button class="model-reset" id="modelResetBtn" type="button" aria-label="Сбросить вращение модели">↺ <span>Сбросить обзор</span></button>
+  </div>
+  <div class="model-details-panel">
+    <div class="model-counter" id="modelCounter">01 / 08</div>
+    <h3 class="model-current-name" id="modelName">Verity</h3>
+    <div class="model-current-tag" id="modelTag">Жёлтый · оригинал</div>
+    <p class="model-current-desc" id="modelDesc">Плавающий жёлтый смайлик, который сначала представляется персональным AI-помощником, но постепенно раскрывает пугающую сторону.</p>
+    <div class="model-spec"><span>ФОРМА</span><strong id="modelShape">Жёлтый шар → высокий худой гуманоид</strong></div>
+    <button class="model-details-btn" id="modelDetailsBtn" type="button">Открыть архивную карточку <span>↗</span></button>
+    <div class="model-selector-heading"><span>ВЫБРАТЬ МОДЕЛЬ</span><span>08 FORMS</span></div>
+    <div class="model-selector" id="variants" aria-label="Выбор 3D модели"></div>
+  </div>
+</div>
+</section>
 </main>
 <footer class="footer">VERITY ARCHIVE · Неофициальный фанатский информационный сайт.<br>Имена персонажей, события и описания могут отличаться в зависимости от версии и фанатской интерпретации.</footer>
 </div>
@@ -1129,17 +1413,55 @@ document.getElementById('mediaFilters').addEventListener('click',function(e){con
 search.addEventListener('input',renderGallery);renderGallery();
 
 const forms=[
-{name:'Verity',tag:'Жёлтый · оригинал',desc:'Плавающий жёлтый смайлик, который сначала представляется персональным AI-помощником, но постепенно раскрывает пугающую сторону.',size:'Шар около 50 см; размеры монструозной формы в источниках могут различаться.',shape:'Жёлтый шар → высокий худой гуманоид'},
-{name:'Falsity',tag:'Синий · альтернативная версия',desc:'Синяя версия Verity, связанная с видео xqree. Представлена в фанатском сообществе.',size:'Точные данные отсутствуют.',shape:'Синий плавающий смайлик'},
-{name:'Cruelity',tag:'Красный · фанатский вариант',desc:'Красная вариация, которую сообщество связывает с агрессивным характером.',size:'Точные данные отсутствуют.',shape:'Красный плавающий смайлик'},
-{name:'Lovity',tag:'Розовый · фанатский вариант',desc:'Розовая вариация, обычно ассоциируемая с привязанностью и любовью.',size:'Точные данные отсутствуют.',shape:'Розовый плавающий смайлик'},
-{name:'Curiosity',tag:'Любопытство · фанатский вариант',desc:'Вариант, упоминаемый в некоторых списках альтернативных форм.',size:'Точные данные отсутствуют.',shape:'Бирюзовый плавающий смайлик'},
-{name:'Anti Verity',tag:'Анти-версия · фанатский вариант',desc:'Альтернативный образ, который противопоставляют оригинальному Verity.',size:'Точные данные отсутствуют.',shape:'Изменённый смайлик'},
-{name:'Rarity',tag:'Редкая форма · фанатский вариант',desc:'Редкий вариант из фанатских списков. Не следует считать подтверждённой канонической формой.',size:'Точные данные отсутствуют.',shape:'Фиолетовый плавающий смайлик'},
-{name:'Monster Form',tag:'Истинная форма',desc:'Монструозное прочтение Verity: высокий худой гуманоид с длинными руками.',size:'В фанатских описаниях приводятся разные оценки.',shape:'Высокий худой гуманоид-монстр'}
+{name:'Verity',tag:'Жёлтый · оригинал',desc:'Плавающий жёлтый смайлик, который сначала представляется персональным AI-помощником, но постепенно раскрывает пугающую сторону.',size:'Шар около 50 см; размеры монструозной формы в источниках могут различаться.',shape:'Жёлтый шар → высокий худой гуманоид',color:'#e5ad2f',accent:'#ffe39a',expression:'smile'},
+{name:'Falsity',tag:'Синий · альтернативная версия',desc:'Синяя версия Verity, связанная с видео xqree. Представлена в фанатском сообществе.',size:'Точные данные отсутствуют.',shape:'Синий плавающий смайлик',color:'#168edb',accent:'#a3eaff',expression:'crooked'},
+{name:'Cruelity',tag:'Красный · фанатский вариант',desc:'Красная вариация, которую сообщество связывает с агрессивным характером.',size:'Точные данные отсутствуют.',shape:'Красный плавающий смайлик',color:'#c82743',accent:'#ff9aa7',expression:'angry'},
+{name:'Lovity',tag:'Розовый · фанатский вариант',desc:'Розовая вариация, обычно ассоциируемая с привязанностью и любовью.',size:'Точные данные отсутствуют.',shape:'Розовый плавающий смайлик',color:'#dc70b6',accent:'#ffd6f1',expression:'love'},
+{name:'Curiosity',tag:'Любопытство · фанатский вариант',desc:'Вариант, упоминаемый в некоторых списках альтернативных форм.',size:'Точные данные отсутствуют.',shape:'Бирюзовый плавающий смайлик',color:'#2eb9ac',accent:'#b1fff2',expression:'curious'},
+{name:'Anti Verity',tag:'Анти-версия · фанатский вариант',desc:'Альтернативный образ, который противопоставляют оригинальному Verity.',size:'Точные данные отсутствуют.',shape:'Изменённый смайлик',color:'#777b91',accent:'#dedeee',expression:'frown'},
+{name:'Rarity',tag:'Редкая форма · фанатский вариант',desc:'Редкий вариант из фанатских списков. Не следует считать подтверждённой канонической формой.',size:'Точные данные отсутствуют.',shape:'Фиолетовый плавающий смайлик',color:'#946de0',accent:'#e2d4ff',expression:'star'},
+{name:'Monster Form',tag:'Истинная форма',desc:'Монструозное прочтение Verity: высокий худой гуманоид с длинными руками.',size:'В фанатских описаниях приводятся разные оценки.',shape:'Высокий худой гуманоид-монстр',color:'#9b8758',accent:'#f1d98c',expression:'monster'}
 ];
 const variantEl=document.getElementById('variants');
-forms.forEach(function(form){const btn=document.createElement('button');btn.className='variant panel';btn.innerHTML='<strong>'+form.name+'</strong><span>'+form.tag+'</span>';btn.addEventListener('click',function(){openModal(form.name,'<p>'+form.desc+'</p><p style="margin-top:12px"><b>Размер:</b> '+form.size+'</p><p style="margin-top:8px"><b>Форма:</b> '+form.shape+'</p>')});variantEl.appendChild(btn)});
+let activeForm=forms[0];
+function selectModel(form){
+  activeForm=form;
+  const index=forms.indexOf(form)+1;
+  document.getElementById('modelCounter').textContent=String(index).padStart(2,'0')+' / '+String(forms.length).padStart(2,'0');
+  document.getElementById('modelName').textContent=form.name;
+  document.getElementById('modelTag').textContent=form.tag;
+  document.getElementById('modelDesc').textContent=form.desc;
+  document.getElementById('modelShape').textContent=form.shape;
+  document.querySelectorAll('.model-choice').forEach(function(btn){
+    const selected=btn.dataset.model===form.name;
+    btn.classList.toggle('active',selected);
+    btn.setAttribute('aria-pressed',selected?'true':'false');
+  });
+  if(window.setVerityModel)window.setVerityModel(form);
+}
+forms.forEach(function(form,index){
+  const btn=document.createElement('button');
+  btn.className='model-choice';
+  btn.type='button';
+  btn.dataset.model=form.name;
+  btn.setAttribute('aria-pressed',index===0?'true':'false');
+  const swatch=document.createElement('span');
+  swatch.className='model-choice-swatch';
+  swatch.style.setProperty('--swatch',form.color);
+  const label=document.createElement('span');
+  label.className='model-choice-label';
+  label.textContent=form.name;
+  btn.append(swatch,label);
+  btn.addEventListener('click',function(){selectModel(form)});
+  variantEl.appendChild(btn);
+});
+document.getElementById('modelDetailsBtn').addEventListener('click',function(){
+  openModal(activeForm.name,'<p>'+activeForm.desc+'</p><p style="margin-top:12px"><b>Размер:</b> '+activeForm.size+'</p><p style="margin-top:8px"><b>Форма:</b> '+activeForm.shape+'</p>');
+});
+document.getElementById('modelResetBtn').addEventListener('click',function(){
+  if(window.resetVerityModel)window.resetVerityModel();
+});
+selectModel(forms[0]);
 
 const episodes=[
 {title:'Something is Knocking at Your Door...',date:'30 мая 2026',desc:'ThatMob получает загадочный мод от анонимного отправителя. Внутри — Verity, жёлтый смайлик-шар, который представляется как персональный AI-помощник. Сначала он кажется дружелюбным и всезнающим, но постепенно начинает вести себя странно. В конце ThatMob видит его монструозную форму и получает предупреждение о том, что нечто приближается.',url:'https://www.youtube.com/watch?v=hGBROjRqyDM',linkLabel:'Смотреть эпизод 1 на YouTube'},
@@ -1231,6 +1553,255 @@ if('IntersectionObserver' in window){
 }else{document.querySelectorAll('.section').forEach(function(section){section.classList.add('is-visible')})}
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+
+/* Procedural rotatable 3D character viewer */
+(function initVerity3D(){
+  const canvas=document.getElementById('verity3dCanvas');
+  const stage=document.getElementById('modelStage');
+  if(!canvas||!stage)return;
+  import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js')
+    .then(function(THREE){
+      const scene=new THREE.Scene();
+      const camera=new THREE.PerspectiveCamera(36,1,.1,100);
+      camera.position.set(0,.02,4.35);
+      const renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+      renderer.setClearColor(0x000000,0);
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.18;
+
+      scene.add(new THREE.HemisphereLight(0xffe8c9,0x24170e,2.1));
+      const keyLight=new THREE.DirectionalLight(0xfff0d6,2.35);
+      keyLight.position.set(-3.5,4.5,5);scene.add(keyLight);
+      const rimLight=new THREE.DirectionalLight(0xd9a66d,1.25);
+      rimLight.position.set(3,1.5,-3);scene.add(rimLight);
+      const fillLight=new THREE.PointLight(0xffc982,.75,9);
+      fillLight.position.set(0,2.2,3.2);scene.add(fillLight);
+
+      const modelRoot=new THREE.Group();
+      scene.add(modelRoot);
+      const shadow=new THREE.Mesh(
+        new THREE.CircleGeometry(1.22,48),
+        new THREE.MeshBasicMaterial({color:0x9a6c38,transparent:true,opacity:.13,depthWrite:false})
+      );
+      shadow.rotation.x=-Math.PI/2;
+      shadow.position.y=-1.42;
+      scene.add(shadow);
+
+      const blackMat=new THREE.MeshStandardMaterial({color:0x17110d,roughness:.36,metalness:.04});
+      function addBall(parent,material,position,scale){
+        const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,36,28),material);
+        mesh.position.set(position[0],position[1],position[2]);
+        mesh.scale.set(scale[0],scale[1],scale[2]);
+        parent.add(mesh);return mesh;
+      }
+      function addTube(parent,points,radius,material){
+        const curve=new THREE.CatmullRomCurve3(points.map(function(p){return new THREE.Vector3(p[0],p[1],p[2])}));
+        const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,36,radius,10,false),material);
+        parent.add(mesh);return mesh;
+      }
+      function addSegment(parent,a,b,r1,r2,material){
+        const start=new THREE.Vector3(a[0],a[1],a[2]);
+        const end=new THREE.Vector3(b[0],b[1],b[2]);
+        const direction=end.clone().sub(start);
+        const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,direction.length(),18,1),material);
+        mesh.position.copy(start).add(end).multiplyScalar(.5);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());
+        parent.add(mesh);return mesh;
+      }
+      function makeStarShape(){
+        const shape=new THREE.Shape();
+        for(let i=0;i<10;i++){
+          const radius=i%2===0?.14:.064;
+          const angle=Math.PI/2+i*Math.PI/5;
+          const x=Math.cos(angle)*radius,y=Math.sin(angle)*radius;
+          if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y);
+        }
+        shape.closePath();return shape;
+      }
+      function makeHeartShape(){
+        const shape=new THREE.Shape();
+        shape.moveTo(0,-.12);
+        shape.bezierCurveTo(-.25,.04,-.2,.23,0,.15);
+        shape.bezierCurveTo(.2,.23,.25,.04,0,-.12);
+        return shape;
+      }
+      function addExtrudedEye(parent,shape,material,x,y,z,rotation){
+        const geometry=new THREE.ExtrudeGeometry(shape,{depth:.035,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.008,bevelThickness:.008});
+        const eye=new THREE.Mesh(geometry,material);
+        eye.position.set(x,y,z);eye.rotation.z=rotation||0;parent.add(eye);return eye;
+      }
+      function clearModel(){
+        while(modelRoot.children.length){
+          const child=modelRoot.children.pop();
+          child.traverse(function(obj){
+            if(obj.geometry)obj.geometry.dispose();
+            if(obj.material){
+              const materials=Array.isArray(obj.material)?obj.material:[obj.material];
+              materials.forEach(function(mat){mat.dispose()});
+            }
+          });
+        }
+      }
+      function addOrbModel(form){
+        const color=new THREE.Color(form.color);
+        const accent=new THREE.Color(form.accent);
+        const bodyMat=new THREE.MeshStandardMaterial({color:color,roughness:.32,metalness:.13});
+        const ringMat=new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.52,side:THREE.DoubleSide});
+        const body=addBall(modelRoot,bodyMat,[0,0,0],[1,1,1]);
+        const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.28,.012,8,100),ringMat);
+        ring1.rotation.set(.85,.2,.3);modelRoot.add(ring1);
+        const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.38,.006,6,100),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.22}));
+        ring2.rotation.set(1.2,-.55,.1);modelRoot.add(ring2);
+
+        const eyeMat=blackMat.clone();
+        const isAngry=form.expression==='angry';
+        const isCurious=form.expression==='curious';
+        if(form.expression==='star'){
+          const starMat=new THREE.MeshStandardMaterial({color:0x21182e,roughness:.3,metalness:.08});
+          addExtrudedEye(modelRoot,makeStarShape(),starMat,-.36,.16,.925,-.1);
+          addExtrudedEye(modelRoot,makeStarShape(),starMat,.36,.16,.925,.1);
+        }else if(form.expression==='love'){
+          const heartMat=new THREE.MeshStandardMaterial({color:0x651d45,roughness:.3});
+          addExtrudedEye(modelRoot,makeHeartShape(),heartMat,-.35,.15,.93,-.08);
+          addExtrudedEye(modelRoot,makeHeartShape(),heartMat,.35,.15,.93,.08);
+        }else{
+          const eyeScale=isAngry?[.18,.075,.05]:isCurious?[.115,.19,.055]:[.105,.16,.055];
+          const left=addBall(modelRoot,eyeMat,[-.35,.17,.93],eyeScale);
+          const right=addBall(modelRoot,eyeMat,[.35,.17,.93],eyeScale);
+          if(isAngry){left.rotation.z=-.22;right.rotation.z=.22}
+          if(isCurious){left.scale.set(.12,.22,.06)}
+        }
+
+        const mouthMat=blackMat.clone();
+        if(form.expression==='curious'){
+          addBall(modelRoot,mouthMat,[0,-.34,.96],[.095,.13,.035]);
+        }else if(form.expression==='angry'){
+          addTube(modelRoot,[[-.32,-.28,.91],[-.18,-.42,.96],[0,-.34,.98],[.18,-.42,.96],[.32,-.28,.91]],.04,mouthMat);
+        }else if(form.expression==='frown'){
+          addTube(modelRoot,[[-.34,-.42,.91],[-.18,-.31,.96],[0,-.27,.98],[.18,-.31,.96],[.34,-.42,.91]],.032,mouthMat);
+        }else if(form.expression==='crooked'){
+          addTube(modelRoot,[[-.32,-.34,.91],[-.1,-.4,.97],[.12,-.36,.97],[.34,-.23,.91]],.032,mouthMat);
+        }else{
+          addTube(modelRoot,[[-.34,-.28,.91],[-.19,-.43,.96],[0,-.48,.98],[.19,-.43,.96],[.34,-.28,.91]],.032,mouthMat);
+        }
+        if(form.expression==='angry'){
+          const browMat=new THREE.MeshStandardMaterial({color:0x21120f,roughness:.4});
+          addTube(modelRoot,[[-.52,.38,.84],[-.35,.31,.94],[-.2,.34,.92]],.035,browMat);
+          addTube(modelRoot,[[.2,.34,.92],[.35,.31,.94],[.52,.38,.84]],.035,browMat);
+        }
+        const glintMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.72});
+        addBall(modelRoot,glintMat,[-.42,.55,.79],[.11,.035,.012]).rotation.z=-.55;
+        modelRoot.scale.setScalar(1);
+      }
+      function addMonsterModel(form){
+        const skin=new THREE.MeshStandardMaterial({color:new THREE.Color(form.color),roughness:.48,metalness:.08});
+        const highlight=new THREE.MeshStandardMaterial({color:new THREE.Color(form.accent),roughness:.38});
+        const dark=blackMat.clone();
+        addBall(modelRoot,skin,[0,-.05,0],[.28,.7,.21]);
+        addBall(modelRoot,skin,[0,.72,0],[.34,.43,.28]);
+        addSegment(modelRoot,[-.22,.34,0],[-.55,-.25,.02],.13,.09,skin);
+        addSegment(modelRoot,[-.55,-.25,.02],[-.72,-1.15,.06],.09,.035,skin);
+        addSegment(modelRoot,[.22,.34,0],[.55,-.25,.02],.13,.09,skin);
+        addSegment(modelRoot,[.55,-.25,.02],[.72,-1.15,.06],.09,.035,skin);
+        addSegment(modelRoot,[-.13,-.52,0],[-.2,-1.03,.02],.14,.095,skin);
+        addSegment(modelRoot,[-.2,-1.03,.02],[-.28,-1.55,.1],.095,.045,skin);
+        addSegment(modelRoot,[.13,-.52,0],[.2,-1.03,.02],.14,.095,skin);
+        addSegment(modelRoot,[.2,-1.03,.02],[.28,-1.55,.1],.095,.045,skin);
+        addBall(modelRoot,highlight,[-.72,-1.15,.06],[.06,.08,.07]);
+        addBall(modelRoot,highlight,[.72,-1.15,.06],[.06,.08,.07]);
+        addBall(modelRoot,dark,[-.13,.78,.245],[.045,.13,.045]);
+        addBall(modelRoot,dark,[.13,.78,.245],[.045,.13,.045]);
+        addTube(modelRoot,[[-.12,.57,.27],[0,.52,.29],[.12,.57,.27]],.025,dark);
+        modelRoot.scale.setScalar(.78);
+        modelRoot.position.y=.12;
+        const halo=new THREE.Mesh(new THREE.TorusGeometry(1.17,.012,8,90),new THREE.MeshBasicMaterial({color:new THREE.Color(form.accent),transparent:true,opacity:.4}));
+        halo.position.y=.05;halo.rotation.x=1.1;modelRoot.add(halo);
+      }
+      function buildModel(form){
+        clearModel();
+        modelRoot.position.set(0,0,0);
+        modelRoot.scale.setScalar(1);
+        modelRoot.rotation.set(.06,-.22,0);
+        if(form.expression==='monster')addMonsterModel(form);else addOrbModel(form);
+        stage.classList.add('is-ready');
+        document.getElementById('modelStageStatus').textContent='DRAG TO ROTATE';
+      }
+      window.setVerityModel=buildModel;
+      window.resetVerityModel=function(){
+        modelRoot.rotation.set(.06,-.22,0);
+        velocityX=0;velocityY=0;
+      };
+
+      let pointer=null,velocityX=0,velocityY=0;
+      canvas.addEventListener('pointerdown',function(e){
+        pointer={x:e.clientX,y:e.clientY};
+        canvas.setPointerCapture(e.pointerId);
+        velocityX=0;velocityY=0;
+        canvas.classList.add('is-dragging');
+      });
+      canvas.addEventListener('pointermove',function(e){
+        if(!pointer)return;
+        const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+        modelRoot.rotation.y+=dx*.009;
+        modelRoot.rotation.x=Math.max(-1.05,Math.min(1.05,modelRoot.rotation.x+dy*.007));
+        velocityY=dx*.0009;velocityX=dy*.00065;
+        pointer={x:e.clientX,y:e.clientY};
+      });
+      function endPointer(){
+        pointer=null;canvas.classList.remove('is-dragging');
+      }
+      canvas.addEventListener('pointerup',endPointer);
+      canvas.addEventListener('pointercancel',endPointer);
+      canvas.addEventListener('lostpointercapture',endPointer);
+
+      function resize(){
+        const width=Math.max(1,stage.clientWidth);
+        const height=Math.max(1,stage.clientHeight);
+        renderer.setSize(width,height,false);
+        camera.aspect=width/height;
+        camera.updateProjectionMatrix();
+      }
+      if('ResizeObserver' in window){
+        const observer=new ResizeObserver(resize);
+        observer.observe(stage);
+      }else{
+        window.addEventListener('resize',resize,{passive:true});
+      }
+      resize();
+
+      let raf=0;
+      function animate(){
+        raf=requestAnimationFrame(animate);
+        if(document.hidden)return;
+        if(!pointer){
+          modelRoot.rotation.y+=velocityY;
+          modelRoot.rotation.x=Math.max(-1.05,Math.min(1.05,modelRoot.rotation.x+velocityX));
+          velocityY*=.94;velocityX*=.94;
+        }
+        renderer.render(scene,camera);
+      }
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        renderer.render(scene,camera);
+      }else{
+        animate();
+      }
+      document.addEventListener('visibilitychange',function(){
+        if(!document.hidden&&!raf&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)animate();
+      });
+      const initial=window.currentVerityForm;
+      buildModel(initial||{name:'Verity',color:'#e5ad2f',accent:'#ffe39a',expression:'smile'});
+    })
+    .catch(function(error){
+      console.error('VERITY 3D viewer failed to load:',error);
+      document.getElementById('modelStageStatus').textContent='3D VIEW UNAVAILABLE';
+      const hint=document.querySelector('.model-stage-hint');
+      if(hint)hint.textContent='Не удалось загрузить 3D-модель. Проверь подключение к интернету.';
+    });
+})();
+
 </script>
 </body>
 </html>
