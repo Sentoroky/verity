@@ -1712,7 +1712,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
 
       const modelRoot=new THREE.Group();
       scene.add(modelRoot);
-      let modelBuildId=0;
       const shadow=new THREE.Mesh(
         new THREE.CircleGeometry(1.22,48),
         new THREE.MeshBasicMaterial({color:0x9a6c38,transparent:true,opacity:.13,depthWrite:false})
@@ -1742,82 +1741,27 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
         mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());
         parent.add(mesh);return mesh;
       }
-      function makeFacePatchGeometry(radius,maxAngle,radialSegments,angularSegments){
-        const positions=[0,0,radius];
-        const uvs=[.5,.5];
-        const indices=[];
-        for(let ring=1;ring<=radialSegments;ring++){
-          const radial=ring/radialSegments;
-          const theta=maxAngle*radial;
-          for(let segment=0;segment<=angularSegments;segment++){
-            const angle=segment/angularSegments*Math.PI*2;
-            const sinTheta=Math.sin(theta);
-            positions.push(
-              radius*sinTheta*Math.cos(angle),
-              radius*sinTheta*Math.sin(angle),
-              radius*Math.cos(theta)
-            );
-            uvs.push(
-              .5+radial*.5*Math.cos(angle),
-              .5+radial*.5*Math.sin(angle)
-            );
-          }
+      function makeStarShape(){
+        const shape=new THREE.Shape();
+        for(let i=0;i<10;i++){
+          const radius=i%2===0?.14:.064;
+          const angle=Math.PI/2+i*Math.PI/5;
+          const x=Math.cos(angle)*radius,y=Math.sin(angle)*radius;
+          if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y);
         }
-        for(let segment=0;segment<angularSegments;segment++){
-          indices.push(0,1+segment,2+segment);
-        }
-        const ringStride=angularSegments+1;
-        for(let ring=1;ring<radialSegments;ring++){
-          const innerStart=1+(ring-1)*ringStride;
-          const outerStart=1+ring*ringStride;
-          for(let segment=0;segment<angularSegments;segment++){
-            const a=innerStart+segment;
-            const d=innerStart+segment+1;
-            const b=outerStart+segment;
-            const c=outerStart+segment+1;
-            indices.push(a,b,c,a,c,d);
-          }
-        }
-        const geometry=new THREE.BufferGeometry();
-        geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-        geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
-        geometry.setIndex(indices);
-        geometry.computeVertexNormals();
-        return geometry;
+        shape.closePath();return shape;
       }
-      function attachOriginalFace(form,material,buildId){
-        const image=new Image();
-        image.decoding='async';
-        image.onload=function(){
-          if(buildId!==modelBuildId)return;
-          const size=512;
-          const faceCanvas=document.createElement('canvas');
-          faceCanvas.width=size;faceCanvas.height=size;
-          const context=faceCanvas.getContext('2d');
-          if(!context)return;
-          context.save();
-          context.beginPath();
-          context.arc(size/2,size/2,size/2-1,0,Math.PI*2);
-          context.clip();
-          /* The archive illustrations place the actual character orb at (350,340), radius 205. */
-          context.drawImage(image,145,135,410,410,0,0,size,size);
-          context.restore();
-          const texture=new THREE.CanvasTexture(faceCanvas);
-          texture.colorSpace=THREE.SRGBColorSpace;
-          texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-          texture.minFilter=THREE.LinearMipmapLinearFilter;
-          texture.magFilter=THREE.LinearFilter;
-          material.map=texture;
-          material.needsUpdate=true;
-          renderer.render(scene,camera);
-        };
-        image.onerror=function(){
-          if(buildId===modelBuildId){
-            document.getElementById('modelStageStatus').textContent='FACE ART UNAVAILABLE';
-            console.warn('Could not load original character artwork:',form.image);
-          }
-        };
-        image.src=new URL('media/'+form.image,document.baseURI).href;
+      function makeHeartShape(){
+        const shape=new THREE.Shape();
+        shape.moveTo(0,-.12);
+        shape.bezierCurveTo(-.25,.04,-.2,.23,0,.15);
+        shape.bezierCurveTo(.2,.23,.25,.04,0,-.12);
+        return shape;
+      }
+      function addExtrudedEye(parent,shape,material,x,y,z,rotation){
+        const geometry=new THREE.ExtrudeGeometry(shape,{depth:.035,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.008,bevelThickness:.008});
+        const eye=new THREE.Mesh(geometry,material);
+        eye.position.set(x,y,z);eye.rotation.z=rotation||0;parent.add(eye);return eye;
       }
       function clearModel(){
         while(modelRoot.children.length){
@@ -1832,71 +1776,90 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
           });
         }
       }
-      function addOrbModel(form,buildId){
+      function addOrbModel(form){
         const color=new THREE.Color(form.color);
         const accent=new THREE.Color(form.accent);
-        const bodyMat=new THREE.MeshStandardMaterial({color:color,roughness:.4,metalness:.035});
-        addBall(modelRoot,bodyMat,[0,0,0],[1,1,1]);
-
-        /* Curved face decal uses the actual illustration from /media, not a generic re-drawn smile. */
-        const faceMat=new THREE.MeshStandardMaterial({
-          color:0xffffff,roughness:.48,metalness:0,transparent:true,alphaTest:.015,
-          side:THREE.DoubleSide,depthWrite:true
-        });
-        const face=new THREE.Mesh(makeFacePatchGeometry(1.012,1.22,48,128),faceMat);
-        face.renderOrder=2;
-        modelRoot.add(face);
-        attachOriginalFace(form,faceMat,buildId);
-
-        const ringMat=new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.48,side:THREE.DoubleSide});
-        const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.15,.012,8,120),ringMat);
+        const bodyMat=new THREE.MeshStandardMaterial({color:color,roughness:.32,metalness:.13});
+        const ringMat=new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.52,side:THREE.DoubleSide});
+        const body=addBall(modelRoot,bodyMat,[0,0,0],[1,1,1]);
+        const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.28,.012,8,100),ringMat);
         ring1.rotation.set(.85,.2,.3);modelRoot.add(ring1);
-        const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.26,.006,6,120),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.22}));
+        const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.38,.006,6,100),new THREE.MeshBasicMaterial({color:accent,transparent:true,opacity:.22}));
         ring2.rotation.set(1.2,-.55,.1);modelRoot.add(ring2);
+
+        const eyeMat=blackMat.clone();
+        const isAngry=form.expression==='angry';
+        const isCurious=form.expression==='curious';
+        if(form.expression==='star'){
+          const starMat=new THREE.MeshStandardMaterial({color:0x21182e,roughness:.3,metalness:.08});
+          addExtrudedEye(modelRoot,makeStarShape(),starMat,-.36,.16,.925,-.1);
+          addExtrudedEye(modelRoot,makeStarShape(),starMat,.36,.16,.925,.1);
+        }else if(form.expression==='love'){
+          const heartMat=new THREE.MeshStandardMaterial({color:0x651d45,roughness:.3});
+          addExtrudedEye(modelRoot,makeHeartShape(),heartMat,-.35,.15,.93,-.08);
+          addExtrudedEye(modelRoot,makeHeartShape(),heartMat,.35,.15,.93,.08);
+        }else{
+          const eyeScale=isAngry?[.18,.075,.05]:isCurious?[.115,.19,.055]:[.105,.16,.055];
+          const left=addBall(modelRoot,eyeMat,[-.35,.17,.93],eyeScale);
+          const right=addBall(modelRoot,eyeMat,[.35,.17,.93],eyeScale);
+          if(isAngry){left.rotation.z=-.22;right.rotation.z=.22}
+          if(isCurious){left.scale.set(.12,.22,.06)}
+        }
+
+        const mouthMat=blackMat.clone();
+        if(form.expression==='curious'){
+          addBall(modelRoot,mouthMat,[0,-.34,.96],[.095,.13,.035]);
+        }else if(form.expression==='angry'){
+          addTube(modelRoot,[[-.32,-.28,.91],[-.18,-.42,.96],[0,-.34,.98],[.18,-.42,.96],[.32,-.28,.91]],.04,mouthMat);
+        }else if(form.expression==='frown'){
+          addTube(modelRoot,[[-.34,-.42,.91],[-.18,-.31,.96],[0,-.27,.98],[.18,-.31,.96],[.34,-.42,.91]],.032,mouthMat);
+        }else if(form.expression==='crooked'){
+          addTube(modelRoot,[[-.32,-.34,.91],[-.1,-.4,.97],[.12,-.36,.97],[.34,-.23,.91]],.032,mouthMat);
+        }else{
+          addTube(modelRoot,[[-.34,-.28,.91],[-.19,-.43,.96],[0,-.48,.98],[.19,-.43,.96],[.34,-.28,.91]],.032,mouthMat);
+        }
+        if(form.expression==='angry'){
+          const browMat=new THREE.MeshStandardMaterial({color:0x21120f,roughness:.4});
+          addTube(modelRoot,[[-.52,.38,.84],[-.35,.31,.94],[-.2,.34,.92]],.035,browMat);
+          addTube(modelRoot,[[.2,.34,.92],[.35,.31,.94],[.52,.38,.84]],.035,browMat);
+        }
+        const glintMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.72});
+        addBall(modelRoot,glintMat,[-.42,.55,.79],[.11,.035,.012]).rotation.z=-.55;
+        modelRoot.scale.setScalar(1);
+        renderer.render(scene,camera);
       }
       function addMonsterModel(form){
-        const skin=new THREE.MeshStandardMaterial({color:new THREE.Color(form.color),roughness:.68,metalness:.015});
-        const headMat=new THREE.MeshStandardMaterial({color:new THREE.Color(form.accent),roughness:.62,metalness:0});
+        const skin=new THREE.MeshStandardMaterial({color:new THREE.Color(form.color),roughness:.48,metalness:.08});
+        const highlight=new THREE.MeshStandardMaterial({color:new THREE.Color(form.accent),roughness:.38});
         const dark=blackMat.clone();
-        const teeth=new THREE.MeshStandardMaterial({color:0xf4e6c1,roughness:.6});
-
-        /* Proportions follow the archive drawing: small oval head, narrow curved torso, very long arms and legs. */
-        addTube(modelRoot,[[0,.652,0],[-.225,.315,0],[-.225,-.18,0],[-.1575,-.54,0]],.13,skin);
-
-        addTube(modelRoot,[[-.1125,.3375,0],[-.4725,.2475,.005],[-.711,-.36,.015],[-.8775,-1.0575,.025]],.0675,skin);
-        addTube(modelRoot,[[.1125,.3375,0],[.4725,.2475,.005],[.711,-.36,.015],[.8775,-1.0575,.025]],.0675,skin);
-
-        addTube(modelRoot,[[-.1575,-.4725,.005],[-.225,-.8775,.015],[-.2925,-1.2825,.025]],.06075,skin);
-        addTube(modelRoot,[[.1575,-.4725,.005],[.225,-.8775,.015],[.2925,-1.2825,.025]],.06075,skin);
-
-        /* The original head is an upright oval, not a round emoji head. */
-        addBall(modelRoot,headMat,[0,.81,0],[.297,.3825,.25]);
-
-        /* Rebuild the tiny curved eyes, straight mouth and zig-zag teeth from the source SVG. */
-        addTube(modelRoot,[[-.18,.882,.205],[-.099,.972,.215],[-.018,.882,.22]],.038,dark);
-        addTube(modelRoot,[[.018,.882,.22],[.099,.972,.215],[.18,.882,.205]],.038,dark);
-        addTube(modelRoot,[[-.135,.666,.205],[0,.666,.215],[.135,.666,.205]],.02475,dark);
-        addTube(modelRoot,[[-.09,.666,.211],[-.054,.607,.213],[-.018,.666,.215],[.018,.607,.213],[.054,.666,.211]],.0115,teeth);
-
-        const haloMat=new THREE.MeshBasicMaterial({color:new THREE.Color(form.accent),transparent:true,opacity:.34,side:THREE.DoubleSide});
-        const halo=new THREE.Mesh(new THREE.TorusGeometry(1.14,.012,8,100),haloMat);
-        halo.position.y=.02;halo.rotation.x=1.12;modelRoot.add(halo);
-        const halo2=new THREE.Mesh(new THREE.TorusGeometry(1.25,.006,6,100),new THREE.MeshBasicMaterial({color:new THREE.Color(form.accent),transparent:true,opacity:.17}));
-        halo2.rotation.set(.9,-.35,.2);modelRoot.add(halo2);
-
-        modelRoot.scale.setScalar(.92);
-        modelRoot.position.y=.04;
+        addBall(modelRoot,skin,[0,-.05,0],[.28,.7,.21]);
+        addBall(modelRoot,skin,[0,.72,0],[.34,.43,.28]);
+        addSegment(modelRoot,[-.22,.34,0],[-.55,-.25,.02],.13,.09,skin);
+        addSegment(modelRoot,[-.55,-.25,.02],[-.72,-1.15,.06],.09,.035,skin);
+        addSegment(modelRoot,[.22,.34,0],[.55,-.25,.02],.13,.09,skin);
+        addSegment(modelRoot,[.55,-.25,.02],[.72,-1.15,.06],.09,.035,skin);
+        addSegment(modelRoot,[-.13,-.52,0],[-.2,-1.03,.02],.14,.095,skin);
+        addSegment(modelRoot,[-.2,-1.03,.02],[-.28,-1.55,.1],.095,.045,skin);
+        addSegment(modelRoot,[.13,-.52,0],[.2,-1.03,.02],.14,.095,skin);
+        addSegment(modelRoot,[.2,-1.03,.02],[.28,-1.55,.1],.095,.045,skin);
+        addBall(modelRoot,highlight,[-.72,-1.15,.06],[.06,.08,.07]);
+        addBall(modelRoot,highlight,[.72,-1.15,.06],[.06,.08,.07]);
+        addBall(modelRoot,dark,[-.13,.78,.245],[.045,.13,.045]);
+        addBall(modelRoot,dark,[.13,.78,.245],[.045,.13,.045]);
+        addTube(modelRoot,[[-.12,.57,.27],[0,.52,.29],[.12,.57,.27]],.025,dark);
+        modelRoot.scale.setScalar(.78);
+        modelRoot.position.y=.12;
+        const halo=new THREE.Mesh(new THREE.TorusGeometry(1.17,.012,8,90),new THREE.MeshBasicMaterial({color:new THREE.Color(form.accent),transparent:true,opacity:.4}));
+        halo.position.y=.05;halo.rotation.x=1.1;modelRoot.add(halo);
       }
       function buildModel(form){
-        const buildId=++modelBuildId;
         clearModel();
         modelRoot.position.set(0,0,0);
         modelRoot.scale.setScalar(1);
         modelRoot.rotation.set(.06,-.22,0);
-        if(form.expression==='monster')addMonsterModel(form);else addOrbModel(form,buildId);
+        if(form.expression==='monster')addMonsterModel(form);else addOrbModel(form);
         stage.classList.add('is-ready');
         document.getElementById('modelStageStatus').textContent='DRAG TO ROTATE';
-        renderer.render(scene,camera);
       }
       window.setVerityModel=buildModel;
       window.resetVerityModel=function(){
