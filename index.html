@@ -1426,6 +1426,7 @@ const variantEl=document.getElementById('variants');
 let activeForm=forms[0];
 function selectModel(form){
   activeForm=form;
+  window.currentVerityForm=form;
   const index=forms.indexOf(form)+1;
   document.getElementById('modelCounter').textContent=String(index).padStart(2,'0')+' / '+String(forms.length).padStart(2,'0');
   document.getElementById('modelName').textContent=form.name;
@@ -1635,7 +1636,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
       }
       function clearModel(){
         while(modelRoot.children.length){
-          const child=modelRoot.children.pop();
+          const child=modelRoot.children[modelRoot.children.length-1];
+          modelRoot.remove(child);
           child.traverse(function(obj){
             if(obj.geometry)obj.geometry.dispose();
             if(obj.material){
@@ -1695,6 +1697,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
         const glintMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.72});
         addBall(modelRoot,glintMat,[-.42,.55,.79],[.11,.035,.012]).rotation.z=-.55;
         modelRoot.scale.setScalar(1);
+        renderer.render(scene,camera);
       }
       function addMonsterModel(form){
         const skin=new THREE.MeshStandardMaterial({color:new THREE.Color(form.color),roughness:.48,metalness:.08});
@@ -1733,6 +1736,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
       window.resetVerityModel=function(){
         modelRoot.rotation.set(.06,-.22,0);
         velocityX=0;velocityY=0;
+        renderer.render(scene,camera);
       };
 
       let pointer=null,velocityX=0,velocityY=0;
@@ -1749,6 +1753,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
         modelRoot.rotation.x=Math.max(-1.05,Math.min(1.05,modelRoot.rotation.x+dy*.007));
         velocityY=dx*.0009;velocityX=dy*.00065;
         pointer={x:e.clientX,y:e.clientY};
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)renderer.render(scene,camera);
       });
       function endPointer(){
         pointer=null;canvas.classList.remove('is-dragging');
@@ -1763,6 +1768,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
         renderer.setSize(width,height,false);
         camera.aspect=width/height;
         camera.updateProjectionMatrix();
+        renderer.render(scene,camera);
       }
       if('ResizeObserver' in window){
         const observer=new ResizeObserver(resize);
