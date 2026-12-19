@@ -1144,13 +1144,90 @@ h1 {
   .model-selector { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
+
+
+/* Unified character archive: SVG reference art + matching interactive 3D model */
+.model-archive-tools {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:11px;
+  margin-bottom:16px;
+}
+.model-archive-tools .search {
+  flex:1 1 220px;
+  min-width:190px;
+}
+.model-archive-tools .filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.model-archive-tools .filter {
+  padding:9px 13px;
+  font-size:.73rem;
+}
+.model-choice {
+  display:flex;
+  align-items:center;
+  min-height:62px;
+  gap:10px;
+  padding:8px 10px;
+}
+.model-choice-art {
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  object-fit:cover;
+  border-radius:9px;
+  border:1px solid rgba(215,187,141,.13);
+  background:#17110c;
+}
+.model-choice-copy {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:4px;
+}
+.model-choice-label {
+  display:block;
+  color:inherit;
+  font-size:.76rem;
+  font-weight:750;
+  line-height:1.2;
+}
+.model-choice-kind {
+  color:#987e5c;
+  font-size:.54rem;
+  font-weight:800;
+  letter-spacing:.75px;
+}
+.model-empty-state {
+  margin:8px 0 0;
+  color:#ab9a80;
+  font-size:.76rem;
+  line-height:1.6;
+}
+@media(max-width:850px) {
+  .model-archive-tools { align-items:stretch; }
+  .model-archive-tools .filters { width:100%; }
+}
+@media(max-width:560px) {
+  .model-archive-tools .filters { overflow-x:auto; flex-wrap:nowrap; padding-bottom:4px; }
+  .model-archive-tools .filter { white-space:nowrap; }
+  .model-choice { min-height:56px; padding:7px; gap:7px; }
+  .model-choice-art { width:37px; height:37px; flex-basis:37px; }
+  .model-choice-label { font-size:.7rem; }
+  .model-choice-kind { font-size:.49rem; letter-spacing:.45px; }
+}
+
 </style>
 </head>
 <body>
 <canvas id="bgCanvas" aria-hidden="true"></canvas><div class="bg-overlay"></div>
 <div class="site">
 <header class="topbar"><a class="brand" href="#top">VERITY / ARCHIVE</a><nav aria-label="Основная навигация">
-<a href="#timeline">Хронология</a><a href="#episodes">Эпизоды</a><a href="#media">Архив</a><a href="#partners">Контакты</a><a href="#authors">Авторы</a><a href="#forms">Формы</a>
+<a href="#timeline">Хронология</a><a href="#episodes">Эпизоды</a><a href="#media">Архив</a><a href="#partners">Контакты</a><a href="#authors">Авторы</a>
 </nav></header>
 <main id="top">
 <section class="hero"><div><div class="hero-kicker">Something is watching you</div><h1 data-text="VERITY">VERITY</h1><div class="hero-sub">The truth behind the smile</div><div class="hero-line"></div><div class="hero-note">DON'T TRUST THE SMILE · MINECRAFT HORROR ARCHIVE</div></div></section>
@@ -1262,12 +1339,37 @@ h1 {
 <article class="episode panel" data-episode="2"><div class="ep-index">EPISODE 03 · 08.07.2026</div><h3 class="ep-title">Something Won't Let You Leave...</h3><p class="ep-desc">Заключительная глава основной серии. История противостояния ThatMob и Verity получает мрачное завершение.</p><span class="ep-open">Читать описание и открыть видео ↗</span></article>
 </div></section>
 
-<section class="section" id="media"><div class="section-head"><h2 class="section-title">Архив персонажей</h2><p class="section-sub">Медиагалерея форм Verity и альтернативных образов</p></div>
-<div class="media-tools"><input id="mediaSearch" class="search" type="search" placeholder="Поиск по галерее…" aria-label="Поиск по галерее"><div class="filters" id="mediaFilters">
-<button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="original">Оригинал</button><button class="filter" data-filter="variants">Варианты</button><button class="filter" data-filter="monster">Монстр</button>
-</div></div>
-<div class="gallery" id="gallery"></div>
-<p class="gallery-note">В галерее собраны иллюстрации оригинальной формы, монструозного облика и фанатских вариантов. Статус и трактовки альтернативных форм могут различаться в разных источниках.</p>
+<section class="section" id="media">
+<div class="section-head"><h2 class="section-title">Архив персонажей</h2><p class="section-sub">Выбери персонажа, изучи описание и вращай его 3D-модель</p></div>
+<div class="model-archive-tools">
+  <input id="mediaSearch" class="search" type="search" placeholder="Найти персонажа…" aria-label="Поиск персонажа">
+  <div class="filters" id="mediaFilters" aria-label="Фильтр персонажей">
+    <button class="filter active" type="button" data-filter="all" aria-pressed="true">Все</button>
+    <button class="filter" type="button" data-filter="original" aria-pressed="false">Оригинал</button>
+    <button class="filter" type="button" data-filter="variants" aria-pressed="false">Варианты</button>
+    <button class="filter" type="button" data-filter="monster" aria-pressed="false">Монстр</button>
+  </div>
+</div>
+<div class="model-lab panel">
+  <div class="model-stage" id="modelStage">
+    <div class="model-stage-top"><span>VERITY / 3D ARCHIVE</span><span class="model-stage-status" id="modelStageStatus">INTERACTIVE VIEW</span></div>
+    <canvas id="verity3dCanvas" aria-label="Интерактивная трёхмерная модель персонажа. Перетаскивай, чтобы вращать."></canvas>
+    <div class="model-stage-hint"><span class="model-drag-icon">↔</span> Зажми и перетаскивай, чтобы вращать</div>
+    <button class="model-reset" id="modelResetBtn" type="button" aria-label="Сбросить вращение модели">↺ <span>Сбросить обзор</span></button>
+  </div>
+  <div class="model-details-panel">
+    <div class="model-counter" id="modelCounter">01 / 08</div>
+    <h3 class="model-current-name" id="modelName">Verity</h3>
+    <div class="model-current-tag" id="modelTag">Жёлтый · оригинал</div>
+    <p class="model-current-desc" id="modelDesc">Плавающий жёлтый смайлик, который сначала представляется персональным AI-помощником, но постепенно раскрывает пугающую сторону.</p>
+    <div class="model-spec"><span>ФОРМА</span><strong id="modelShape">Жёлтый шар → высокий худой гуманоид</strong></div>
+    <button class="model-details-btn" id="modelDetailsBtn" type="button">Открыть архивную карточку <span>↗</span></button>
+    <div class="model-selector-heading"><span>ПЕРСОНАЖИ АРХИВА</span><span id="modelSelectorCount">08 FORMS</span></div>
+    <div class="model-selector" id="variants" aria-label="Выбор персонажа"></div>
+    <p class="model-empty-state" id="modelEmptyState" hidden>По этому запросу персонажи не найдены.</p>
+  </div>
+</div>
+<p class="gallery-note">Иллюстрации и 3D-образы представлены как визуальный архив; статус и трактовки альтернативных форм могут различаться в разных источниках.</p>
 </section>
 
 <section class="section" id="partners"><div class="section-head"><h2 class="section-title">Контакты</h2><p class="section-sub">Мои площадки и ссылки на проект</p></div><div class="partners">
@@ -1283,27 +1385,7 @@ h1 {
 <a class="author panel author-link" href="https://www.youtube.com/@Twixxel_lesgo" target="_blank" rel="noopener noreferrer"><strong>Twixxel ↗</strong><small>Участник серии</small><p>Друг ThatMob, который появляется в истории.</p></a>
 </div></section>
 
-<section class="section" id="forms">
-<div class="section-head"><h2 class="section-title">3D модели</h2><p class="section-sub">Выбери персонажа и вращай его мышью или пальцем</p></div>
-<div class="model-lab panel">
-  <div class="model-stage" id="modelStage">
-    <div class="model-stage-top"><span>VERITY / 3D ARCHIVE</span><span class="model-stage-status" id="modelStageStatus">INTERACTIVE VIEW</span></div>
-    <canvas id="verity3dCanvas" aria-label="Интерактивная трёхмерная модель персонажа. Перетаскивай, чтобы вращать."></canvas>
-    <div class="model-stage-hint"><span class="model-drag-icon">↔</span> Зажми и перетаскивай, чтобы вращать</div>
-    <button class="model-reset" id="modelResetBtn" type="button" aria-label="Сбросить вращение модели">↺ <span>Сбросить обзор</span></button>
-  </div>
-  <div class="model-details-panel">
-    <div class="model-counter" id="modelCounter">01 / 08</div>
-    <h3 class="model-current-name" id="modelName">Verity</h3>
-    <div class="model-current-tag" id="modelTag">Жёлтый · оригинал</div>
-    <p class="model-current-desc" id="modelDesc">Плавающий жёлтый смайлик, который сначала представляется персональным AI-помощником, но постепенно раскрывает пугающую сторону.</p>
-    <div class="model-spec"><span>ФОРМА</span><strong id="modelShape">Жёлтый шар → высокий худой гуманоид</strong></div>
-    <button class="model-details-btn" id="modelDetailsBtn" type="button">Открыть архивную карточку <span>↗</span></button>
-    <div class="model-selector-heading"><span>ВЫБРАТЬ МОДЕЛЬ</span><span>08 FORMS</span></div>
-    <div class="model-selector" id="variants" aria-label="Выбор 3D модели"></div>
-  </div>
-</div>
-</section>
+
 </main>
 <footer class="footer">VERITY ARCHIVE · Неофициальный фанатский информационный сайт.<br>Имена персонажей, события и описания могут отличаться в зависимости от версии и фанатской интерпретации.</footer>
 </div>
@@ -1379,51 +1461,22 @@ if(reduced.matches)draw(false);else start();
 })();
 
 
-const galleryItems=[
-{name:'Verity',image:'verity.svg',type:'original',desc:'Оригинальная жёлтая форма — парящий смайлик-помощник.',category:'Оригинал'},
-{name:'Monster Form',image:'monster-form.svg',type:'monster',desc:'Высокая монструозная форма Verity.',category:'Истинная форма'},
-{name:'Falsity',image:'falsity.svg',type:'variants',desc:'Синяя альтернативная вариация.',category:'Фанатский вариант'},
-{name:'Cruelity',image:'cruelity.svg',type:'variants',desc:'Красная вариация, ассоциируемая с жестокостью.',category:'Фанатский вариант'},
-{name:'Lovity',image:'lovity.svg',type:'variants',desc:'Розовая вариация, ассоциируемая с любовью.',category:'Фанатский вариант'},
-{name:'Curiosity',image:'curiosity.svg',type:'variants',desc:'Вариант, связанный с любопытством.',category:'Фанатский вариант'},
-{name:'Anti Verity',image:'anti-verity.svg',type:'variants',desc:'Альтернативный образ, противопоставленный оригиналу.',category:'Фанатский вариант'},
-{name:'Rarity',image:'rarity.svg',type:'variants',desc:'Редкий фанатский вариант из списков форм сообщества.',category:'Фанатский вариант'}
-];
-const gallery=document.getElementById('gallery'),search=document.getElementById('mediaSearch');
-let activeFilter='all';
-function renderGallery(){
-const q=search.value.trim().toLowerCase();gallery.innerHTML='';
-const filtered=galleryItems.filter(function(item){return(activeFilter==='all'||item.type===activeFilter)&&(item.name.toLowerCase().includes(q)||item.desc.toLowerCase().includes(q))});
-if(!filtered.length){gallery.innerHTML='<p class="gallery-note">Ничего не найдено. Попробуй другое название.</p>';return}
-filtered.forEach(function(item){
-  const card=document.createElement('article');card.className='media-card panel';
-  const art=document.createElement('img');art.className='media-art';art.src='media/'+item.image;art.alt=item.name;art.loading='lazy';
-  const caption=document.createElement('div');caption.className='media-caption';
-  const name=document.createElement('strong');name.textContent=item.name;
-  const desc=document.createElement('span');desc.textContent=item.category+' · '+item.desc;
-  caption.append(name,desc);card.append(art,caption);
-  card.tabIndex=0;card.setAttribute('role','button');
-  const show=function(){openModal(item.name,'<img class="window-art" src="media/'+item.image+'" alt="'+item.name+'"><p>'+item.desc+'</p><p style="margin-top:12px;color:#f0ca55">'+item.category+'</p>','MEDIA ARCHIVE')};
-  card.addEventListener('click',show);
-  card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
-  gallery.appendChild(card);
-})
-}
-document.getElementById('mediaFilters').addEventListener('click',function(e){const btn=e.target.closest('button[data-filter]');if(!btn)return;activeFilter=btn.dataset.filter;document.querySelectorAll('.filter').forEach(function(b){b.classList.toggle('active',b===btn)});renderGallery()});
-search.addEventListener('input',renderGallery);renderGallery();
-
 const forms=[
-{name:'Verity',tag:'Жёлтый · оригинал',desc:'Плавающий жёлтый смайлик, который сначала представляется персональным AI-помощником, но постепенно раскрывает пугающую сторону.',size:'Шар около 50 см; размеры монструозной формы в источниках могут различаться.',shape:'Жёлтый шар → высокий худой гуманоид',color:'#e5ad2f',accent:'#ffe39a',expression:'smile'},
-{name:'Falsity',tag:'Синий · альтернативная версия',desc:'Синяя версия Verity, связанная с видео xqree. Представлена в фанатском сообществе.',size:'Точные данные отсутствуют.',shape:'Синий плавающий смайлик',color:'#168edb',accent:'#a3eaff',expression:'crooked'},
-{name:'Cruelity',tag:'Красный · фанатский вариант',desc:'Красная вариация, которую сообщество связывает с агрессивным характером.',size:'Точные данные отсутствуют.',shape:'Красный плавающий смайлик',color:'#c82743',accent:'#ff9aa7',expression:'angry'},
-{name:'Lovity',tag:'Розовый · фанатский вариант',desc:'Розовая вариация, обычно ассоциируемая с привязанностью и любовью.',size:'Точные данные отсутствуют.',shape:'Розовый плавающий смайлик',color:'#dc70b6',accent:'#ffd6f1',expression:'love'},
-{name:'Curiosity',tag:'Любопытство · фанатский вариант',desc:'Вариант, упоминаемый в некоторых списках альтернативных форм.',size:'Точные данные отсутствуют.',shape:'Бирюзовый плавающий смайлик',color:'#2eb9ac',accent:'#b1fff2',expression:'curious'},
-{name:'Anti Verity',tag:'Анти-версия · фанатский вариант',desc:'Альтернативный образ, который противопоставляют оригинальному Verity.',size:'Точные данные отсутствуют.',shape:'Изменённый смайлик',color:'#777b91',accent:'#dedeee',expression:'frown'},
-{name:'Rarity',tag:'Редкая форма · фанатский вариант',desc:'Редкий вариант из фанатских списков. Не следует считать подтверждённой канонической формой.',size:'Точные данные отсутствуют.',shape:'Фиолетовый плавающий смайлик',color:'#946de0',accent:'#e2d4ff',expression:'star'},
-{name:'Monster Form',tag:'Истинная форма',desc:'Монструозное прочтение Verity: высокий худой гуманоид с длинными руками.',size:'В фанатских описаниях приводятся разные оценки.',shape:'Высокий худой гуманоид-монстр',color:'#9b8758',accent:'#f1d98c',expression:'monster'}
+{name:'Verity',tag:'Жёлтый · оригинал',desc:'Плавающий жёлтый смайлик, который сначала представляется персональным AI-помощником, но постепенно раскрывает пугающую сторону.',size:'Шар около 50 см; размеры монструозной формы в источниках могут различаться.',shape:'Жёлтый шар → высокий худой гуманоид',color:'#e5ad2f',accent:'#ffe39a',expression:'smile',image:'verity.svg',type:'original'},
+{name:'Falsity',tag:'Синий · альтернативная версия',desc:'Синяя версия Verity, связанная с видео xqree. Представлена в фанатском сообществе.',size:'Точные данные отсутствуют.',shape:'Синий плавающий смайлик',color:'#168edb',accent:'#a3eaff',expression:'crooked',image:'falsity.svg',type:'variants'},
+{name:'Cruelity',tag:'Красный · фанатский вариант',desc:'Красная вариация, которую сообщество связывает с агрессивным характером.',size:'Точные данные отсутствуют.',shape:'Красный плавающий смайлик',color:'#c82743',accent:'#ff9aa7',expression:'angry',image:'cruelity.svg',type:'variants'},
+{name:'Lovity',tag:'Розовый · фанатский вариант',desc:'Розовая вариация, обычно ассоциируемая с привязанностью и любовью.',size:'Точные данные отсутствуют.',shape:'Розовый плавающий смайлик',color:'#dc70b6',accent:'#ffd6f1',expression:'love',image:'lovity.svg',type:'variants'},
+{name:'Curiosity',tag:'Любопытство · фанатский вариант',desc:'Вариант, упоминаемый в некоторых списках альтернативных форм.',size:'Точные данные отсутствуют.',shape:'Бирюзовый плавающий смайлик',color:'#2eb9ac',accent:'#b1fff2',expression:'curious',image:'curiosity.svg',type:'variants'},
+{name:'Anti Verity',tag:'Анти-версия · фанатский вариант',desc:'Альтернативный образ, который противопоставляют оригинальному Verity.',size:'Точные данные отсутствуют.',shape:'Изменённый смайлик',color:'#777b91',accent:'#dedeee',expression:'frown',image:'anti-verity.svg',type:'variants'},
+{name:'Rarity',tag:'Редкая форма · фанатский вариант',desc:'Редкий вариант из фанатских списков. Не следует считать подтверждённой канонической формой.',size:'Точные данные отсутствуют.',shape:'Фиолетовый плавающий смайлик',color:'#946de0',accent:'#e2d4ff',expression:'star',image:'rarity.svg',type:'variants'},
+{name:'Monster Form',tag:'Истинная форма',desc:'Монструозное прочтение Verity: высокий худой гуманоид с длинными руками.',size:'В фанатских описаниях приводятся разные оценки.',shape:'Высокий худой гуманоид-монстр',color:'#9b8758',accent:'#f1d98c',expression:'monster',image:'monster-form.svg',type:'monster'}
 ];
 const variantEl=document.getElementById('variants');
+const modelSearch=document.getElementById('mediaSearch');
+const modelFilters=document.getElementById('mediaFilters');
+let activeFilter='all';
 let activeForm=forms[0];
+
 function selectModel(form){
   activeForm=form;
   window.currentVerityForm=form;
@@ -1440,22 +1493,60 @@ function selectModel(form){
   });
   if(window.setVerityModel)window.setVerityModel(form);
 }
-forms.forEach(function(form,index){
-  const btn=document.createElement('button');
-  btn.className='model-choice';
-  btn.type='button';
-  btn.dataset.model=form.name;
-  btn.setAttribute('aria-pressed',index===0?'true':'false');
-  const swatch=document.createElement('span');
-  swatch.className='model-choice-swatch';
-  swatch.style.setProperty('--swatch',form.color);
-  const label=document.createElement('span');
-  label.className='model-choice-label';
-  label.textContent=form.name;
-  btn.append(swatch,label);
-  btn.addEventListener('click',function(){selectModel(form)});
-  variantEl.appendChild(btn);
+
+function renderModelChoices(){
+  const query=modelSearch.value.trim().toLowerCase();
+  const filtered=forms.filter(function(form){
+    const matchesType=activeFilter==='all'||form.type===activeFilter;
+    const matchesText=(form.name+' '+form.tag+' '+form.desc).toLowerCase().includes(query);
+    return matchesType&&matchesText;
+  });
+  variantEl.innerHTML='';
+  document.getElementById('modelSelectorCount').textContent=String(filtered.length).padStart(2,'0')+' / 08';
+  document.getElementById('modelEmptyState').hidden=filtered.length>0;
+  filtered.forEach(function(form){
+    const btn=document.createElement('button');
+    btn.className='model-choice';
+    btn.type='button';
+    btn.dataset.model=form.name;
+    btn.setAttribute('aria-pressed',form===activeForm?'true':'false');
+    if(form===activeForm)btn.classList.add('active');
+
+    const art=document.createElement('img');
+    art.className='model-choice-art';
+    art.src='media/'+form.image;
+    art.alt='';
+    art.loading='lazy';
+
+    const copy=document.createElement('span');
+    copy.className='model-choice-copy';
+    const label=document.createElement('strong');
+    label.className='model-choice-label';
+    label.textContent=form.name;
+    const kind=document.createElement('small');
+    kind.className='model-choice-kind';
+    kind.textContent=form.type==='original'?'ОРИГИНАЛ':form.type==='monster'?'ИСТИННАЯ ФОРМА':'ФАНАТСКИЙ ВАРИАНТ';
+    copy.append(label,kind);
+    btn.append(art,copy);
+    btn.addEventListener('click',function(){selectModel(form)});
+    variantEl.appendChild(btn);
+  });
+}
+
+modelFilters.addEventListener('click',function(e){
+  const btn=e.target.closest('button[data-filter]');
+  if(!btn)return;
+  activeFilter=btn.dataset.filter;
+  modelFilters.querySelectorAll('.filter').forEach(function(filter){
+    const selected=filter===btn;
+    filter.classList.toggle('active',selected);
+    filter.setAttribute('aria-pressed',selected?'true':'false');
+  });
+  renderModelChoices();
 });
+modelSearch.addEventListener('input',renderModelChoices);
+renderModelChoices();
+
 document.getElementById('modelDetailsBtn').addEventListener('click',function(){
   openModal(activeForm.name,'<p>'+activeForm.desc+'</p><p style="margin-top:12px"><b>Размер:</b> '+activeForm.size+'</p><p style="margin-top:8px"><b>Форма:</b> '+activeForm.shape+'</p>');
 });
