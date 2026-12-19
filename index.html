@@ -395,6 +395,52 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
   .modal-box{transform:none!important;opacity:1!important}
 }
 
+
+/* Restored warm Verity identity and media artwork */
+:root{
+ --bg:#08090d;--panel:rgba(22,20,15,.9);--gold:#ffd83d;--gold2:#ffad24;
+ --muted:#a49a83;--line:rgba(255,216,61,.2);--red:#ff3157;--cyan:#2de2e6;
+ --text:#f0eee7;--soft:#c3bba9;--surface:#17150f;--surface-hover:#211d13;
+}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(255,195,35,.14),transparent 43%),radial-gradient(ellipse at 12% 55%,rgba(255,176,25,.045),transparent 38%),linear-gradient(180deg,#0d0c0a 0%,#09090c 52%,#07080b 100%);color:var(--text)}
+#bgCanvas{opacity:.9}
+.bg-overlay{background:radial-gradient(ellipse at 50% 18%,rgba(255,202,45,.11),transparent 48%),linear-gradient(180deg,rgba(5,5,8,.08),rgba(5,5,8,.38) 52%,rgba(5,5,8,.72))}
+.topbar{border-color:rgba(255,216,61,.2);background:rgba(15,14,12,.84)}
+.brand,.section-title,.partner strong,.author strong,.variant strong,.media-caption strong{color:var(--gold);text-shadow:0 0 16px rgba(255,216,61,.12)}
+nav a:hover,nav a:focus-visible{color:#ffe99a;background:rgba(255,216,61,.09)}
+.hero-kicker,.hero-sub{color:#c4b895}
+h1{color:var(--gold);text-shadow:0 0 22px rgba(255,215,55,.24),0 10px 50px rgba(255,177,30,.12)}
+.hero-line{background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 16px rgba(255,216,61,.35)}
+.section-title{border-left-color:var(--gold)}
+.panel{background:linear-gradient(145deg,rgba(28,25,18,.93),rgba(14,14,15,.94));border-color:rgba(255,216,61,.16)}
+.tl-item:before{background:var(--gold);box-shadow:0 0 0 5px rgba(255,216,61,.1),0 0 16px rgba(255,216,61,.5)}
+.tl-date,.tl-open,.tl-video,.ep-index,.ep-open{color:#f2ce61}
+.tl-item:hover,.episode:hover,.variant:hover,.media-card:hover,.partner:hover{border-color:rgba(255,216,61,.48);box-shadow:0 16px 42px rgba(0,0,0,.3),0 0 22px rgba(255,216,61,.07)}
+.filter{border-color:rgba(255,216,61,.22);color:#d5c28b;background:rgba(28,24,15,.82)}
+.filter.active,.filter:hover{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.search{border-color:rgba(255,216,61,.2);background:rgba(14,13,11,.9)}
+.search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,216,61,.1)}
+.media-card{padding:0;overflow:hidden;min-height:0}
+.media-card:before{display:none}
+.media-art{display:block;width:100%;aspect-ratio:1.35/1;object-fit:cover;background:#09090b;border-bottom:1px solid rgba(255,216,61,.14);transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.media-card:hover .media-art{transform:scale(1.035);filter:saturate(1.08) brightness(1.06)}
+.media-caption{padding:16px 18px 19px}
+.media-caption strong{color:#f5d875}
+.media-caption span{color:#aaa292}
+.partner .arrow{color:var(--gold)}
+.modal{background:rgba(3,3,5,.72)}
+.modal-box{background:linear-gradient(145deg,rgba(30,26,17,.99),rgba(14,14,15,.99));border-color:rgba(255,216,61,.28);box-shadow:0 36px 100px rgba(0,0,0,.6),0 0 36px rgba(255,200,40,.07)}
+.window-titlebar{border-bottom-color:rgba(255,216,61,.15)}
+.window-brand{color:#cdbb83}
+.window-mark{border-color:rgba(255,216,61,.28);color:var(--gold);background:rgba(255,216,61,.08)}
+.window-control{border-color:rgba(255,216,61,.18)}
+.modal-box h2{color:var(--gold)}
+.modal-box a{color:#ffdf72!important}
+.window-art{display:block;width:min(100%,420px);max-height:42vh;object-fit:contain;margin:4px auto 18px;border-radius:12px}
+button:focus-visible,a:focus-visible{outline-color:var(--gold)}
+::selection{background:rgba(255,216,61,.28);color:#fff}
+@media(max-width:700px){.media-art{aspect-ratio:1.5/1}}
+
 </style>
 </head>
 <body>
@@ -513,12 +559,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <article class="episode panel" data-episode="2"><div class="ep-index">EPISODE 03 · 08.07.2026</div><h3 class="ep-title">Something Won't Let You Leave...</h3><p class="ep-desc">Заключительная глава основной серии. История противостояния ThatMob и Verity получает мрачное завершение.</p><span class="ep-open">Читать описание и открыть видео ↗</span></article>
 </div></section>
 
-<section class="section" id="media"><div class="section-head"><h2 class="section-title">Архив персонажей</h2><p class="section-sub">Текстовый каталог оригинальной формы и фанатских вариантов</p></div>
+<section class="section" id="media"><div class="section-head"><h2 class="section-title">Архив персонажей</h2><p class="section-sub">Медиагалерея форм Verity и альтернативных образов</p></div>
 <div class="media-tools"><input id="mediaSearch" class="search" type="search" placeholder="Поиск по галерее…" aria-label="Поиск по галерее"><div class="filters" id="mediaFilters">
 <button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="original">Оригинал</button><button class="filter" data-filter="variants">Варианты</button><button class="filter" data-filter="monster">Монстр</button>
 </div></div>
 <div class="gallery" id="gallery"></div>
-<p class="gallery-note">Каталог содержит текстовые описания. Falsity, Cruelity, Lovity, Curiosity, Anti Verity и Rarity представлены как варианты сообщества / фанатские концепты; их статус и трактовки могут различаться в разных источниках.</p>
+<p class="gallery-note">В галерее собраны иллюстрации оригинальной формы, монструозного облика и фанатских вариантов. Статус и трактовки альтернативных форм могут различаться в разных источниках.</p>
 </section>
 
 <section class="section" id="partners"><div class="section-head"><h2 class="section-title">Партнёры</h2><p class="section-sub">Проекты, которые поддерживают друг друга</p></div><div class="partners">
@@ -587,12 +633,12 @@ function draw(move){
     const pulse=.76+.24*Math.sin(p.phase+(move?performance.now()*.00045:0));
     const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
     ctx.beginPath();ctx.arc(p.x,p.y,p.radius*(dist<150?1.12:1),0,Math.PI*2);
-    ctx.fillStyle='rgba(190,205,218,'+(p.alpha*pulse)+')';ctx.fill();
+    ctx.fillStyle='rgba(255,211,74,'+(p.alpha*pulse)+')';ctx.fill();
     for(let j=i+1;j<particles.length;j++){
       const q=particles[j],lx=p.x-q.x,ly=p.y-q.y,d=Math.hypot(lx,ly);
       if(d<112){
         ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
-        ctx.strokeStyle='rgba(160,180,197,'+((1-d/112)*.075)+')';ctx.lineWidth=.65;ctx.stroke();
+        ctx.strokeStyle='rgba(255,195,55,'+((1-d/112)*.075)+')';ctx.lineWidth=.65;ctx.stroke();
       }
     }
   }
@@ -611,14 +657,14 @@ if(reduced.matches)draw(false);else start();
 
 
 const galleryItems=[
-{name:'Verity',type:'original',desc:'Оригинальная жёлтая форма — парящий смайлик-помощник.',category:'Оригинал'},
-{name:'Monster Form',type:'monster',desc:'Высокая монструозная форма Verity.',category:'Истинная форма'},
-{name:'Falsity',type:'variants',desc:'Синяя альтернативная вариация.',category:'Фанатский вариант'},
-{name:'Cruelity',type:'variants',desc:'Красная вариация, ассоциируемая с жестокостью.',category:'Фанатский вариант'},
-{name:'Lovity',type:'variants',desc:'Розовая вариация, ассоциируемая с любовью.',category:'Фанатский вариант'},
-{name:'Curiosity',type:'variants',desc:'Вариант, связанный с любопытством.',category:'Фанатский вариант'},
-{name:'Anti Verity',type:'variants',desc:'Альтернативный образ, противопоставленный оригиналу.',category:'Фанатский вариант'},
-{name:'Rarity',type:'variants',desc:'Редкий фанатский вариант из списков форм сообщества.',category:'Фанатский вариант'}
+{name:'Verity',image:'verity.svg',type:'original',desc:'Оригинальная жёлтая форма — парящий смайлик-помощник.',category:'Оригинал'},
+{name:'Monster Form',image:'monster-form.svg',type:'monster',desc:'Высокая монструозная форма Verity.',category:'Истинная форма'},
+{name:'Falsity',image:'falsity.svg',type:'variants',desc:'Синяя альтернативная вариация.',category:'Фанатский вариант'},
+{name:'Cruelity',image:'cruelity.svg',type:'variants',desc:'Красная вариация, ассоциируемая с жестокостью.',category:'Фанатский вариант'},
+{name:'Lovity',image:'lovity.svg',type:'variants',desc:'Розовая вариация, ассоциируемая с любовью.',category:'Фанатский вариант'},
+{name:'Curiosity',image:'curiosity.svg',type:'variants',desc:'Вариант, связанный с любопытством.',category:'Фанатский вариант'},
+{name:'Anti Verity',image:'anti-verity.svg',type:'variants',desc:'Альтернативный образ, противопоставленный оригиналу.',category:'Фанатский вариант'},
+{name:'Rarity',image:'rarity.svg',type:'variants',desc:'Редкий фанатский вариант из списков форм сообщества.',category:'Фанатский вариант'}
 ];
 const gallery=document.getElementById('gallery'),search=document.getElementById('mediaSearch');
 let activeFilter='all';
@@ -628,12 +674,13 @@ const filtered=galleryItems.filter(function(item){return(activeFilter==='all'||i
 if(!filtered.length){gallery.innerHTML='<p class="gallery-note">Ничего не найдено. Попробуй другое название.</p>';return}
 filtered.forEach(function(item){
   const card=document.createElement('article');card.className='media-card panel';
+  const art=document.createElement('img');art.className='media-art';art.src='media/'+item.image;art.alt=item.name;art.loading='lazy';
   const caption=document.createElement('div');caption.className='media-caption';
   const name=document.createElement('strong');name.textContent=item.name;
   const desc=document.createElement('span');desc.textContent=item.category+' · '+item.desc;
-  caption.append(name,desc);card.append(caption);
+  caption.append(name,desc);card.append(art,caption);
   card.tabIndex=0;card.setAttribute('role','button');
-  const show=function(){openModal(item.name,'<p>'+item.desc+'</p><p style="margin-top:12px;color:#8f9daa">'+item.category+'</p>')};
+  const show=function(){openModal(item.name,'<img class="window-art" src="media/'+item.image+'" alt="'+item.name+'"><p>'+item.desc+'</p><p style="margin-top:12px;color:#f0ca55">'+item.category+'</p>','MEDIA ARCHIVE')};
   card.addEventListener('click',show);
   card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
   gallery.appendChild(card);
