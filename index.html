@@ -1221,6 +1221,44 @@ h1 {
   .model-choice-kind { font-size:.49rem; letter-spacing:.45px; }
 }
 
+
+/* VERITY hero title: soft floating + cursor-driven liquid distortion */
+.hero h1 {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  letter-spacing:0;
+  transform-origin:50% 55%;
+  animation:verityHeroFloat 7.2s ease-in-out infinite;
+  will-change:transform;
+}
+.hero h1:before,.hero h1:after { display:none!important; }
+.hero h1 .verity-letter {
+  display:inline-block;
+  position:relative;
+  margin-right:.16em;
+  transform:translate3d(var(--drift-x,0px),var(--drift-y,0px),0) rotate(var(--drift-r,0deg)) scale(var(--drift-s,1));
+  filter:blur(var(--drift-b,0px));
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),filter .3s ease;
+  will-change:transform,filter;
+}
+.hero h1 .verity-letter:last-child { margin-right:0; }
+.hero h1.is-liquid .verity-letter { transition-duration:.18s; }
+@keyframes verityHeroFloat {
+  0%,100% { transform:translate3d(0,0,0) rotate(-.35deg); }
+  25% { transform:translate3d(0,-8px,0) rotate(.25deg); }
+  52% { transform:translate3d(0,-3px,0) rotate(.45deg); }
+  76% { transform:translate3d(0,-10px,0) rotate(-.2deg); }
+}
+@media (max-width:700px) {
+  .hero h1 { font-size:clamp(2.8rem,14vw,6.2rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero h1 { animation:none!important; }
+  .hero h1 .verity-letter { transition:none!important; }
+}
+
 </style>
 </head>
 <body>
@@ -1900,5 +1938,80 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
 })();
 
 </script>
+
+<script id="verity-liquid-title-script">
+(function(){
+  const title = document.querySelector('.hero h1[data-text="VERITY"]');
+  if(!title) return;
+  const original = title.textContent.trim();
+  title.setAttribute('aria-label',original);
+  title.textContent = '';
+  const letters = Array.from(original).map(function(char,index){
+    const span = document.createElement('span');
+    span.className = 'verity-letter';
+    span.textContent = char;
+    span.setAttribute('aria-hidden','true');
+    span.dataset.index = String(index);
+    title.appendChild(span);
+    return span;
+  });
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion) return;
+  let pointer = {x:0,y:0};
+  let raf = 0;
+  function paint(){
+    raf = 0;
+    const now = performance.now();
+    const radius = 190;
+    letters.forEach(function(letter){
+      const rect = letter.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+      const vx = pointer.x - cx;
+      const vy = pointer.y - cy;
+      const distance = Math.hypot(vx,vy);
+      const influence = Math.pow(Math.max(0,1-distance/radius),1.45);
+      if(influence < .005){
+        letter.style.setProperty('--drift-x','0px');
+        letter.style.setProperty('--drift-y','0px');
+        letter.style.setProperty('--drift-r','0deg');
+        letter.style.setProperty('--drift-s','1');
+        letter.style.setProperty('--drift-b','0px');
+        return;
+      }
+      const ripple = Math.sin(distance*.045-now*.006)*7*influence;
+      const pullX = vx*.095*influence;
+      const pullY = vy*.095*influence + ripple;
+      const rotation = Math.max(-7,Math.min(7,vx*.035*influence));
+      letter.style.setProperty('--drift-x',pullX.toFixed(2)+'px');
+      letter.style.setProperty('--drift-y',pullY.toFixed(2)+'px');
+      letter.style.setProperty('--drift-r',rotation.toFixed(2)+'deg');
+      letter.style.setProperty('--drift-s',(1+influence*.12).toFixed(3));
+      letter.style.setProperty('--drift-b',(influence*1.8).toFixed(2)+'px');
+    });
+  }
+  function move(event){
+    if(event.pointerType==='touch') return;
+    pointer.x=event.clientX;
+    pointer.y=event.clientY;
+    if(!raf) raf=requestAnimationFrame(paint);
+  }
+  function reset(){
+    title.classList.remove('is-liquid');
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+    letters.forEach(function(letter){
+      ['--drift-x','--drift-y','--drift-r','--drift-s','--drift-b'].forEach(function(prop){letter.style.removeProperty(prop);});
+    });
+  }
+  title.addEventListener('pointerenter',function(event){
+    if(event.pointerType==='touch') return;
+    title.classList.add('is-liquid');
+    move(event);
+  });
+  title.addEventListener('pointermove',move);
+  title.addEventListener('pointerleave',reset);
+})();
+</script>
+
 </body>
 </html>
