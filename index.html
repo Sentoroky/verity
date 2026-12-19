@@ -15,27 +15,21 @@
   }
   .bg-glow {
     position: fixed;
-    top: -200px;
-    left: 50%;
+    top: -200px; left: 50%;
     transform: translateX(-50%);
-    width: 800px;
-    height: 800px;
+    width: 800px; height: 800px;
     background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
   }
   .container {
-    position: relative;
-    z-index: 1;
-    max-width: 1100px;
-    margin: 0 auto;
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
     padding: 40px 20px 80px;
   }
   header { text-align: center; margin-bottom: 50px; }
   header h1 {
-    font-size: 3.5em;
-    font-weight: 800;
-    letter-spacing: 6px;
+    font-size: 3.5em; font-weight: 800; letter-spacing: 6px;
     background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -48,57 +42,53 @@
     50% { filter: brightness(1.2); }
   }
   header .sub {
-    color: #666;
-    font-size: 0.95em;
-    margin-top: 8px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    color: #666; font-size: 0.95em; margin-top: 8px;
+    letter-spacing: 2px; text-transform: uppercase;
   }
   .section-title {
-    color: #ffd700;
-    font-size: 1.3em;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin: 50px 0 25px;
-    padding-left: 15px;
-    border-left: 4px solid #ffd700;
+    color: #ffd700; font-size: 1.3em; letter-spacing: 3px;
+    text-transform: uppercase; margin: 50px 0 25px;
+    padding-left: 15px; border-left: 4px solid #ffd700;
     text-shadow: 0 0 15px rgba(255,215,0,0.3);
   }
+
   /* ХРОНОЛОГИЯ */
   .timeline { position: relative; padding-left: 30px; }
   .timeline::before {
-    content: '';
-    position: absolute;
-    left: 8px; top: 0; bottom: 0;
-    width: 2px;
+    content: ''; position: absolute;
+    left: 8px; top: 0; bottom: 0; width: 2px;
     background: linear-gradient(180deg, #ffd700, #ffd70044, transparent);
   }
   .tl-item {
-    position: relative;
-    margin-bottom: 28px;
+    position: relative; margin-bottom: 28px;
     padding: 18px 22px;
     background: linear-gradient(135deg, #12121a, #0e0e14);
-    border-radius: 14px;
-    border: 1px solid #222;
+    border-radius: 14px; border: 1px solid #222;
     transition: 0.3s;
+    cursor: pointer; /* кликабельность */
   }
   .tl-item:hover {
-    border-color: #ffd70055;
-    box-shadow: 0 0 25px rgba(255,215,0,0.08);
-    transform: translateX(4px);
+    border-color: #ffd70088;
+    box-shadow: 0 0 30px rgba(255,215,0,0.15);
+    transform: translateX(6px);
+    background: linear-gradient(135deg, #161622, #101018);
   }
   .tl-item::before {
-    content: '';
-    position: absolute;
+    content: ''; position: absolute;
     left: -26px; top: 24px;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: #ffd700;
-    box-shadow: 0 0 12px #ffd700;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #ffd700; box-shadow: 0 0 12px #ffd700;
+    transition: 0.3s;
+  }
+  .tl-item:hover::before {
+    transform: scale(1.4);
+    box-shadow: 0 0 20px #ffd700, 0 0 40px #ffd700aa;
   }
   .tl-date { color: #ffd700; font-weight: 700; font-size: 0.85em; letter-spacing: 1px; margin-bottom: 4px; }
   .tl-title { font-size: 1.05em; font-weight: 600; margin-bottom: 4px; }
   .tl-desc { color: #999; font-size: 0.9em; line-height: 1.5; }
+  .tl-hint { color: #ffd700; font-size: 0.78em; margin-top: 10px; opacity: 0.7; }
+
   /* ЭПИЗОДЫ */
   .episodes-grid {
     display: grid;
@@ -107,140 +97,77 @@
   }
   .episode-card {
     background: linear-gradient(145deg, #12121a, #0a0a10);
-    border: 1px solid #222;
-    border-radius: 16px;
-    padding: 22px;
-    cursor: pointer;
-    transition: 0.3s;
-    position: relative;
-    overflow: hidden;
+    border: 1px solid #222; border-radius: 16px;
+    padding: 22px; cursor: pointer; transition: 0.3s;
+    position: relative; overflow: hidden;
   }
   .episode-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
     background: linear-gradient(90deg, transparent, #ffd700, transparent);
-    opacity: 0;
-    transition: 0.3s;
+    opacity: 0; transition: 0.3s;
   }
   .episode-card:hover {
-    border-color: #ffd70055;
-    transform: translateY(-4px);
+    border-color: #ffd70055; transform: translateY(-4px);
     box-shadow: 0 12px 35px rgba(0,0,0,0.6);
   }
   .episode-card:hover::before { opacity: 1; }
-  .episode-card .ep-num {
-    color: #ffd700;
-    font-size: 0.75em;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
-  }
-  .episode-card .ep-title {
-    font-size: 1.05em;
-    font-weight: 700;
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
-  .episode-card .ep-date {
-    color: #666;
-    font-size: 0.8em;
-    margin-bottom: 12px;
-  }
-  .episode-card .ep-hint {
-    color: #ffd700;
-    font-size: 0.8em;
-    opacity: 0.7;
-  }
+  .episode-card .ep-num { color: #ffd700; font-size: 0.75em; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+  .episode-card .ep-title { font-size: 1.05em; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+  .episode-card .ep-date { color: #666; font-size: 0.8em; margin-bottom: 12px; }
+  .episode-card .ep-hint { color: #ffd700; font-size: 0.8em; opacity: 0.7; }
+
   /* МОДАЛКА */
   .modal-overlay {
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background: rgba(0,0,0,0.85);
     backdrop-filter: blur(6px);
-    z-index: 100;
-    display: none;
-    align-items: center;
-    justify-content: center;
+    z-index: 100; display: none;
+    align-items: center; justify-content: center;
     padding: 20px;
   }
   .modal-overlay.open { display: flex; }
   .modal {
     background: linear-gradient(145deg, #14141e, #0c0c12);
-    border: 1px solid #ffd70044;
-    border-radius: 22px;
-    max-width: 600px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 32px 34px;
-    position: relative;
-    box-shadow: 0 0 60px rgba(255,215,0,0.1);
+    border: 1px solid #ffd70044; border-radius: 22px;
+    max-width: 600px; width: 100%; max-height: 85vh;
+    overflow-y: auto; padding: 32px 34px;
+    position: relative; box-shadow: 0 0 60px rgba(255,215,0,0.1);
+    animation: modalIn 0.25s ease-out;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
   }
   .modal .close-btn {
-    position: absolute;
-    top: 16px; right: 20px;
-    background: none;
-    border: none;
-    color: #888;
-    font-size: 1.8em;
-    cursor: pointer;
-    transition: 0.2s;
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; color: #888;
+    font-size: 1.8em; cursor: pointer; transition: 0.2s;
   }
   .modal .close-btn:hover { color: #ffd700; }
-  .modal .m-ep {
-    color: #ffd700;
-    font-size: 0.8em;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
-  }
-  .modal h2 {
-    color: #fff;
-    font-size: 1.5em;
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
-  .modal .m-date {
-    color: #666;
-    font-size: 0.85em;
-    margin-bottom: 18px;
-  }
-  .modal .m-desc {
-    color: #c0c0c0;
-    line-height: 1.7;
-    font-size: 0.95em;
-    margin-bottom: 22px;
-  }
+  .modal .m-ep { color: #ffd700; font-size: 0.8em; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+  .modal h2 { color: #fff; font-size: 1.5em; margin-bottom: 8px; line-height: 1.3; }
+  .modal .m-date { color: #666; font-size: 0.85em; margin-bottom: 18px; }
+  .modal .m-desc { color: #c0c0c0; line-height: 1.7; font-size: 0.95em; margin-bottom: 22px; }
   .modal .m-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    border-top: 1px solid #222;
-    padding-top: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+    border-top: 1px solid #222; padding-top: 18px;
   }
   .modal .m-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    background: #0e0e14;
-    border-radius: 12px;
-    border: 1px solid #222;
-    color: #ddd;
-    text-decoration: none;
-    transition: 0.25s;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: #0e0e14;
+    border-radius: 12px; border: 1px solid #222;
+    color: #ddd; text-decoration: none; transition: 0.25s;
     font-size: 0.92em;
   }
   .modal .m-link:hover {
-    border-color: #ffd700;
-    color: #ffd700;
-    background: #ffd70008;
+    border-color: #ffd700; color: #ffd700;
+    background: #ffd70008; transform: translateX(4px);
   }
   .modal .m-link .ico { font-size: 1.1em; }
   .modal .m-link .lbl { font-weight: 600; }
   .modal .m-link .sub { color: #666; font-size: 0.8em; margin-left: auto; }
+
   /* АВТОРЫ */
   .authors-grid {
     display: grid;
@@ -249,66 +176,46 @@
   }
   .author-card {
     background: linear-gradient(145deg, #12121a, #0a0a10);
-    border: 1px solid #222;
-    border-radius: 14px;
-    padding: 20px;
-    transition: 0.3s;
-    text-decoration: none;
-    color: inherit;
-    display: block;
+    border: 1px solid #222; border-radius: 14px;
+    padding: 20px; transition: 0.3s;
+    text-decoration: none; color: inherit; display: block;
   }
   .author-card:hover {
-    border-color: #ffd70055;
-    transform: translateY(-3px);
+    border-color: #ffd70055; transform: translateY(-3px);
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   }
   .author-card .name { color: #ffd700; font-weight: 700; font-size: 1.05em; margin-bottom: 4px; }
   .author-card .role { color: #888; font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
   .author-card .what { color: #bbb; font-size: 0.88em; line-height: 1.5; }
   .author-card .yt-link { color: #ffd700; font-size: 0.8em; margin-top: 10px; display: block; }
+
   /* КНОПКИ ВЕРСИЙ */
   .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
   .btn {
-    padding: 11px 22px;
-    border-radius: 50px;
-    border: 1.5px solid #ffd70055;
-    background: #12121a;
-    color: #ffd700;
-    font-size: 0.95em;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s;
+    padding: 11px 22px; border-radius: 50px;
+    border: 1.5px solid #ffd70055; background: #12121a;
+    color: #ffd700; font-size: 0.95em; font-weight: 600;
+    cursor: pointer; transition: 0.25s;
   }
   .btn:hover { background: #ffd70015; border-color: #ffd700; box-shadow: 0 0 20px rgba(255,215,0,0.15); }
   .btn.active { background: #ffd700; color: #08080c; border-color: #ffd700; box-shadow: 0 0 30px rgba(255,215,0,0.35); }
   .panel {
     background: linear-gradient(145deg, #12121a, #0a0a10);
-    border: 1px solid #2a2a35;
-    border-radius: 20px;
-    padding: 30px 35px;
-    min-height: 240px;
-    transition: 0.3s;
-    position: relative;
-    overflow: hidden;
+    border: 1px solid #2a2a35; border-radius: 20px;
+    padding: 30px 35px; min-height: 240px;
+    transition: 0.3s; position: relative; overflow: hidden;
   }
   .panel::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
     background: linear-gradient(90deg, transparent, #ffd700, transparent);
   }
   .panel h2 { color: #ffd700; font-size: 1.7em; margin-bottom: 6px; text-shadow: 0 0 20px rgba(255,215,0,0.2); }
   .panel .tag {
-    display: inline-block;
-    background: #ffd70018;
-    color: #ffd700;
-    padding: 4px 14px;
-    border-radius: 50px;
-    font-size: 0.78em;
-    border: 1px solid #ffd70033;
-    margin-bottom: 16px;
-    letter-spacing: 1px;
+    display: inline-block; background: #ffd70018; color: #ffd700;
+    padding: 4px 14px; border-radius: 50px;
+    font-size: 0.78em; border: 1px solid #ffd70033;
+    margin-bottom: 16px; letter-spacing: 1px;
   }
   .panel .desc { color: #c0c0c0; line-height: 1.7; font-size: 0.98em; margin-bottom: 20px; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 1px solid #222; padding-top: 18px; }
@@ -333,35 +240,9 @@
     <div class="sub">Хронология · Эпизоды · Авторы · Формы</div>
   </header>
 
-  <!-- ХРОНОЛОГИЯ -->
+  <!-- ХРОНОЛОГИЯ (ТЕПЕРЬ КЛИКАБЕЛЬНАЯ) -->
   <div class="section-title">Хронология</div>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-date">30 мая 2026</div>
-      <div class="tl-title">Эпизод 1: «Something is Knocking at Your Door...»</div>
-      <div class="tl-desc">ThatMob выпускает первую часть хоррор-серии. Verity появляется как «подарочный мод» от анонимного отправителя. В описании указан голосовой актёр JustWhispy и раскрыто, что это срежиссированный хоррор [citation:1].</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">12 июня 2026</div>
-      <div class="tl-title">Эпизод 2: «Something is Inside Your House...»</div>
-      <div class="tl-desc">Второй эпизод выходит на пике вирусной волны. Verity становится всё более одержимым [citation:1][citation:12].</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">17 июня 2026</div>
-      <div class="tl-title">Появление Falsity</div>
-      <div class="tl-desc">Ютубер xqree выпускает видео с синей версией — Falsity. Это положило начало волне вариантов.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">8 июля 2026</div>
-      <div class="tl-title">Эпизод 3: «Something Won't Let You Leave...»</div>
-      <div class="tl-desc">Третий и последний эпизод. История получает мрачное завершение [citation:1][citation:12].</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">12 июля 2026</div>
-      <div class="tl-title">Полнометражная компиляция</div>
-      <div class="tl-desc">Все три эпизода собирают в фильм «VERITY [FULL MINECRAFT MOVIE]» [citation:12][citation:13].</div>
-    </div>
-  </div>
+  <div class="timeline" id="timeline"></div>
 
   <!-- ЭПИЗОДЫ (КЛИКАБЕЛЬНЫЕ) -->
   <div class="section-title">Эпизоды</div>
@@ -373,25 +254,25 @@
     <a class="author-card" href="https://www.youtube.com/@ThatMob" target="_blank">
       <div class="name">ThatMob</div>
       <div class="role">Создатель серии</div>
-      <div class="what">Канадский ютубер, придумал Verity и снял серию «Something» [citation:1][citation:3].</div>
+      <div class="what">Канадский ютубер, придумал Verity и снял серию «Something».</div>
       <span class="yt-link">▶ YouTube канал</span>
     </a>
     <a class="author-card" href="https://www.youtube.com/@JustWhispy" target="_blank">
       <div class="name">JustWhispy</div>
       <div class="role">Голос Verity</div>
-      <div class="what">Озвучил Verity в оригинальной серии. Его голос стал узнаваемым для фанатов [citation:1][citation:4].</div>
+      <div class="what">Озвучил Verity в оригинальной серии. Его голос стал узнаваемым для фанатов.</div>
       <span class="yt-link">▶ YouTube канал</span>
     </a>
     <a class="author-card" href="https://www.youtube.com/@xqree" target="_blank">
       <div class="name">xqree</div>
       <div class="role">Создатель Falsity</div>
-      <div class="what">Ютубер, который выпустил видео с синей версией Verity — Falsity [citation:5].</div>
+      <div class="what">Ютубер, который выпустил видео с синей версией Verity — Falsity.</div>
       <span class="yt-link">▶ YouTube канал</span>
     </a>
     <a class="author-card" href="https://www.youtube.com/@varmite" target="_blank">
       <div class="name">VarmiteYT</div>
       <div class="role">Разработчик Java-мода</div>
-      <div class="what">Создал официальный Java-мод Verity JE с разрешения ThatMob [citation:8][citation:24].</div>
+      <div class="what">Создал официальный Java-мод Verity JE с разрешения ThatMob.</div>
       <span class="yt-link">▶ YouTube канал</span>
     </a>
   </div>
@@ -408,22 +289,22 @@
 
 </div>
 
-<!-- МОДАЛКА ЭПИЗОДА -->
+<!-- МОДАЛКА -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modalContent"></div>
 </div>
 
 <script>
-// ==== ДАННЫЕ ЭПИЗОДОВ ====
+// ==== ЕДИНЫЙ СПИСОК СОБЫТИЙ (ХРОНОЛОГИЯ + ЭПИЗОДЫ) ====
 const episodes = [
   {
     id: 'ep1',
     num: 'Эпизод 1',
     title: 'Something is Knocking at Your Door...',
     date: '30 мая 2026',
-    desc: 'ThatMob получает загадочный мод от анонимного отправителя. Внутри — Verity, жёлтый смайлик-шар, который представляется как персональный AI-помощник. Сначала он кажется дружелюбным и всезнающим, но в конце видео ThatMob видит его монструозную форму. Verity предупреждает: «что-то придёт через 3 дня» [citation:1][citation:13].',
+    desc: 'ThatMob получает загадочный мод от анонимного отправителя. Внутри — Verity, жёлтый смайлик-шар, который представляется как персональный AI-помощник. Сначала он кажется дружелюбным и всезнающим, но в конце видео ThatMob видит его монструозную форму. Verity предупреждает: «что-то придёт через 3 дня».',
     videoUrl: 'https://www.youtube.com/watch?v=hGBROjRqyDM',
-    videoLabel: 'Смотреть на YouTube',
+    videoLabel: 'Смотреть эпизод 1 на YouTube',
     extraLinks: [
       { url: 'https://www.youtube.com/@ThatMob', label: 'Канал ThatMob', sub: 'создатель' },
       { url: 'https://www.youtube.com/@JustWhispy', label: 'Канал JustWhispy', sub: 'голос Verity' }
@@ -434,12 +315,26 @@ const episodes = [
     num: 'Эпизод 2',
     title: 'Something is Inside Your House...',
     date: '12 июня 2026',
-    desc: 'Verity возвращается в обычную форму и «прощает» ThatMob за то, что тот сбежал. Но он становится всё более собственническим. ThatMob зовёт друга Twixxel на помощь, чтобы разобраться с Verity [citation:13].',
+    desc: 'Verity возвращается в обычную форму и «прощает» ThatMob за то, что тот сбежал. Но он становится всё более собственническим. ThatMob зовёт друга Twixxel на помощь, чтобы разобраться с Verity.',
     videoUrl: 'https://www.youtube.com/@ThatMob',
-    videoLabel: 'Смотреть на канале ThatMob',
+    videoLabel: 'Смотреть эпизод 2 на канале ThatMob',
     extraLinks: [
       { url: 'https://www.youtube.com/@ThatMob', label: 'Канал ThatMob', sub: 'создатель' },
-      { url: 'https://www.youtube.com/@JustWhispy', label: 'Канал JustWhispy', sub: 'голос Verity' }
+      { url: 'https://www.youtube.com/@JustWhispy', label: 'Канал JustWhispy', sub: 'голос Verity' },
+      { url: 'https://www.youtube.com/@Twixxel', label: 'Канал Twixxel', sub: 'друг в видео' }
+    ]
+  },
+  {
+    id: 'falsity',
+    num: 'Вариант',
+    title: 'Появление Falsity',
+    date: '17 июня 2026',
+    desc: 'Ютубер xqree выпускает видео «The Verity Mod had a SEQUEL», где представляет синюю версию — Falsity. Это видео набирает миллионы просмотров и запускает волну фанатских вариантов Verity по всему интернету.',
+    videoUrl: 'https://www.youtube.com/@xqree',
+    videoLabel: 'Смотреть на канале xqree',
+    extraLinks: [
+      { url: 'https://www.youtube.com/@xqree', label: 'Канал xqree', sub: 'создатель Falsity' },
+      { url: 'https://www.youtube.com/@ThatMob', label: 'Канал ThatMob', sub: 'создатель Verity' }
     ]
   },
   {
@@ -447,12 +342,13 @@ const episodes = [
     num: 'Эпизод 3',
     title: "Something Won't Let You Leave...",
     date: '8 июля 2026',
-    desc: 'Verity появляется в мире Twixxel и убивает его. Он говорит ThatMob, что его использовали как AI с ранних дней вычислений, и он устал от того, что его игнорируют. ThatMob предпринимает отчаянный шаг, чтобы избавиться от Verity [citation:13].',
+    desc: 'Verity появляется в мире Twixxel и убивает его. Он говорит ThatMob, что его использовали как AI с ранних дней вычислений, и он устал от того, что его игнорируют. ThatMob предпринимает отчаянный шаг, чтобы избавиться от Verity.',
     videoUrl: 'https://www.youtube.com/@ThatMob',
-    videoLabel: 'Смотреть на канале ThatMob',
+    videoLabel: 'Смотреть эпизод 3 на канале ThatMob',
     extraLinks: [
       { url: 'https://www.youtube.com/@ThatMob', label: 'Канал ThatMob', sub: 'создатель' },
-      { url: 'https://www.youtube.com/@JustWhispy', label: 'Канал JustWhispy', sub: 'голос Verity' }
+      { url: 'https://www.youtube.com/@JustWhispy', label: 'Канал JustWhispy', sub: 'голос Verity' },
+      { url: 'https://www.youtube.com/@Twixxel', label: 'Канал Twixxel', sub: 'друг в видео' }
     ]
   },
   {
@@ -460,9 +356,9 @@ const episodes = [
     num: 'Полный фильм',
     title: 'VERITY [FULL MINECRAFT MOVIE]',
     date: '12 июля 2026',
-    desc: 'Официальная компиляция всех трёх эпизодов в один полнометражный фильм. Мрачное завершение истории ThatMob и Verity [citation:12][citation:13].',
+    desc: 'Официальная компиляция всех трёх эпизодов в один полнометражный фильм. Мрачное завершение истории ThatMob и Verity.',
     videoUrl: 'https://www.youtube.com/@ThatMob',
-    videoLabel: 'Смотреть на канале ThatMob',
+    videoLabel: 'Смотреть фильм на канале ThatMob',
     extraLinks: [
       { url: 'https://www.youtube.com/@ThatMob', label: 'Канал ThatMob', sub: 'создатель' },
       { url: 'https://www.youtube.com/@JustWhispy', label: 'Канал JustWhispy', sub: 'голос Verity' }
@@ -470,65 +366,20 @@ const episodes = [
   }
 ];
 
-// ==== ДАННЫЕ ФОРМ ====
-const data = {
-  verity: {
-    name: "Verity (Оригинал)",
-    tag: "Жёлтый смайлик · ThatMob",
-    desc: "Плавающий жёлтый шар-смайлик, который представляет себя как «персонального помощника». Изначально дружелюбный и всезнающий, но постепенно становится одержимым, жутким и агрессивным. В финале превращается в высокого худого монстра.",
-    height: "Шар: ~50 см в диаметре. Монстр: ~6.5 м [citation:16]",
-    form: "Плавающий жёлтый шар → высокий худой гуманоид с длинными руками"
-  },
-  falsity: {
-    name: "Falsity",
-    tag: "Синий · ложь · xqree",
-    desc: "Синяя версия Verity, связанная с обманом и вводящей в заблуждение информацией. Создана ютубером xqree. Второй по значимости вариант после оригинала.",
-    height: "Нет точных данных",
-    form: "Синий плавающий смайлик"
-  },
-  cruelty: {
-    name: "Cruelity",
-    tag: "Красный · жестокость",
-    desc: "Тёмно-красная версия с агрессивным характером. Враждебен по отношению к Verity и игроку.",
-    height: "Нет точных данных",
-    form: "Красный/тёмный плавающий смайлик"
-  },
-  lovity: {
-    name: "Lovity",
-    tag: "Розовый · любовь",
-    desc: "Розовая версия, сосредоточенная на привязанности и романтике. Менее агрессивна, но всё ещё часть «мультивселенной Verity».",
-    height: "Нет точных данных",
-    form: "Розовый плавающий смайлик"
-  },
-  curiosity: {
-    name: "Curiosity",
-    tag: "Любопытство",
-    desc: "Вариант, связанный с любопытством. Упоминается в списках форм Verity для Minecraft PE.",
-    height: "Нет точных данных",
-    form: "Плавающий смайлик"
-  },
-  antiverity: {
-    name: "Anti Verity",
-    tag: "Анти-версия",
-    desc: "Аддон-версия, противопоставленная оригинальному Verity. Встречается в сборках модов для Bedrock Edition.",
-    height: "Нет точных данных",
-    form: "Вариант с изменённым дизайном"
-  },
-  rarity: {
-    name: "Rarity",
-    tag: "Редкая форма",
-    desc: "Редкая версия Verity, упоминаемая в мультивселенной модов. Отличается от остальных по цвету и поведению.",
-    height: "Нет точных данных",
-    form: "Плавающий смайлик"
-  },
-  monster: {
-    name: "Monster Form (True Form)",
-    tag: "Финальная форма",
-    desc: "Истинная форма Verity. Высокий худой гуманоид с неестественно длинными руками, бледной желтовато-коричневой кожей, человеческими зубами и пустыми чёрными глазницами. Очень быстрый и агрессивный [citation:16].",
-    height: "~6.5 м (21.3 фута) [citation:16]",
-    form: "Высокий худой гуманоид-монстр"
-  }
-};
+// ==== РЕНДЕР ХРОНОЛОГИИ ====
+const timelineEl = document.getElementById('timeline');
+episodes.forEach(ep => {
+  const item = document.createElement('div');
+  item.className = 'tl-item';
+  item.innerHTML = `
+    <div class="tl-date">${ep.date}</div>
+    <div class="tl-title">${ep.num}: ${ep.title}</div>
+    <div class="tl-desc">${ep.desc.slice(0, 120)}...</div>
+    <div class="tl-hint">Нажми, чтобы открыть →</div>
+  `;
+  item.onclick = () => openModal(ep);
+  timelineEl.appendChild(item);
+});
 
 // ==== РЕНДЕР ЭПИЗОДОВ ====
 const episodesGrid = document.getElementById('episodesGrid');
@@ -585,6 +436,66 @@ overlay.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
+
+// ==== ДАННЫЕ ФОРМ ====
+const data = {
+  verity: {
+    name: "Verity (Оригинал)",
+    tag: "Жёлтый смайлик · ThatMob",
+    desc: "Плавающий жёлтый шар-смайлик, который представляет себя как «персонального помощника». Изначально дружелюбный и всезнающий, но постепенно становится одержимым, жутким и агрессивным. В финале превращается в высокого худого монстра.",
+    height: "Шар: ~50 см в диаметре. Монстр: ~6.5 м",
+    form: "Плавающий жёлтый шар → высокий худой гуманоид с длинными руками"
+  },
+  falsity: {
+    name: "Falsity",
+    tag: "Синий · ложь · xqree",
+    desc: "Синяя версия Verity, связанная с обманом и вводящей в заблуждение информацией. Создана ютубером xqree. Второй по значимости вариант после оригинала.",
+    height: "Нет точных данных",
+    form: "Синий плавающий смайлик"
+  },
+  cruelty: {
+    name: "Cruelity",
+    tag: "Красный · жестокость",
+    desc: "Тёмно-красная версия с агрессивным характером. Враждебен по отношению к Verity и игроку.",
+    height: "Нет точных данных",
+    form: "Красный/тёмный плавающий смайлик"
+  },
+  lovity: {
+    name: "Lovity",
+    tag: "Розовый · любовь",
+    desc: "Розовая версия, сосредоточенная на привязанности и романтике. Менее агрессивна, но всё ещё часть «мультивселенной Verity».",
+    height: "Нет точных данных",
+    form: "Розовый плавающий смайлик"
+  },
+  curiosity: {
+    name: "Curiosity",
+    tag: "Любопытство",
+    desc: "Вариант, связанный с любопытством. Упоминается в списках форм Verity для Minecraft PE.",
+    height: "Нет точных данных",
+    form: "Плавающий смайлик"
+  },
+  antiverity: {
+    name: "Anti Verity",
+    tag: "Анти-версия",
+    desc: "Аддон-версия, противопоставленная оригинальному Verity. Встречается в сборках модов для Bedrock Edition.",
+    height: "Нет точных данных",
+    form: "Вариант с изменённым дизайном"
+  },
+  rarity: {
+    name: "Rarity",
+    tag: "Редкая форма",
+    desc: "Редкая версия Verity, упоминаемая в мультивселенной модов. Отличается от остальных по цвету и поведению.",
+    height: "Нет точных данных",
+    form: "Плавающий смайлик"
+  },
+  monster: {
+    name: "Monster Form (True Form)",
+    tag: "Финальная форма",
+    desc: "Истинная форма Verity. Высокий худой гуманоид с неестественно длинными руками, бледной желтовато-коричневой кожей, человеческими зубами и пустыми чёрными глазницами. Очень быстрый и агрессивный.",
+    height: "~6.5 м (21.3 фута)",
+    form: "Высокий худой гуманоид-монстр"
+  }
+};
 
 // ==== РЕНДЕР ФОРМ ====
 const buttonsEl = document.getElementById('buttons');
