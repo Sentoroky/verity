@@ -323,6 +323,78 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
   .modal-box{transform:none!important}
 }
 
+
+/* Gentle floating movement across the interface */
+@keyframes verityObjectFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -5px}
+}
+@keyframes verityWindowDrift{
+  0%,100%{translate:0 0}
+  50%{translate:0 -3px}
+}
+@keyframes verityWindowEnter{
+  0%{opacity:0;transform:translateY(30px) scale(.94);filter:blur(5px)}
+  68%{opacity:1;transform:translateY(-3px) scale(1.008);filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.tl-item,.episode,.media-card,.partner,.author,.variant{
+  --float-speed:8.5s;
+  animation:verityObjectFloat var(--float-speed) ease-in-out infinite;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),translate .28s ease,
+    scale .16s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .28s ease,background .28s ease;
+}
+.tl-item:nth-child(3n+1),.episode:nth-child(odd),.media-card:nth-child(3n+1),
+.partner:nth-child(odd),.author:nth-child(odd),.variant:nth-child(3n+1){animation-delay:-2.2s;--float-speed:9.2s}
+.tl-item:nth-child(3n+2),.episode:nth-child(even),.media-card:nth-child(3n+2),
+.partner:nth-child(even),.author:nth-child(even),.variant:nth-child(3n+2){animation-delay:-5.1s;--float-speed:10.1s}
+.tl-item:nth-child(3n),.media-card:nth-child(3n),.variant:nth-child(3n){animation-delay:-3.7s;--float-speed:8.1s}
+@media(hover:hover){
+  .tl-item:hover,.episode:hover,.media-card:hover,.partner:hover,.author:hover,.variant:hover{
+    animation-play-state:paused;
+  }
+}
+.tl-toggle:active,.episode:active,.media-card:active,.partner:active,.variant:active,
+.filter:active,.window-control:active{
+  scale:.975;
+}
+.filter,.tl-toggle,.window-control{
+  transition:scale .16s cubic-bezier(.2,.8,.2,1),background .2s ease,color .2s ease,border-color .2s ease;
+}
+/* Keep the overlay mounted so both opening and closing animate smoothly */
+.modal{
+  display:flex!important;visibility:hidden;pointer-events:none;opacity:0;
+  transition:opacity .38s ease,visibility 0s linear .38s;
+}
+.modal.open{
+  display:flex!important;visibility:visible;pointer-events:auto;opacity:1;
+  transition:opacity .38s ease,visibility 0s linear 0s;
+}
+.modal-box{
+  transform:translateY(28px) scale(.945);opacity:0;filter:blur(5px);
+  transition:transform .46s cubic-bezier(.18,.82,.22,1),opacity .36s ease,filter .42s ease;
+  transform-origin:center center;
+}
+.modal.open .modal-box{
+  transform:translateY(0) scale(1);opacity:1;filter:blur(0);
+  animation:verityWindowEnter .48s cubic-bezier(.18,.82,.22,1) both,verityWindowDrift 8s ease-in-out .55s infinite;
+}
+.modal.minimized .modal-box{animation:none}
+.window-titlebar{transition:background .22s ease}
+.window-titlebar:hover{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.window-content{overscroll-behavior:contain}
+@media(max-width:700px){
+  .tl-item,.episode,.media-card,.partner,.author,.variant{animation-duration:11s}
+  .modal-box{max-height:86vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .tl-item,.episode,.media-card,.partner,.author,.variant,.modal.open .modal-box{
+    animation:none!important;translate:none!important;
+  }
+  .modal,.modal-box{transition:none!important;filter:none!important}
+  .modal-box{transform:none!important;opacity:1!important}
+}
+
 </style>
 </head>
 <body>
@@ -342,7 +414,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <button class="tl-toggle" type="button" data-timeline aria-controls="timeline-detail-0">
 <span class="tl-date">30 МАЯ 2026</span><span class="tl-name">Something is Knocking at Your Door...</span>
 <span class="tl-desc">Первое появление Verity: жёлтый помощник, который постепенно показывает свою пугающую сторону.</span>
-<span class="tl-open"><span class="tl-action">Нажми, чтобы прочитать описание</span><span class="tl-chevron">⌄</span></span>
+<span class="tl-open"><span class="tl-action">Открыть описание в отдельном окне ↗</span><span class="tl-chevron">⌄</span></span>
 </button>
 <div class="tl-details" id="timeline-detail-0" hidden>
 <p>ThatMob получает загадочный Minecraft-мод от неизвестного отправителя. Внутри находится Verity — жёлтый летающий смайлик, который сначала кажется дружелюбным персональным помощником. Но с каждой ночью он становится всё ближе, а его поведение всё тревожнее. В конце видео ThatMob сталкивается с его ужасающей истинной формой.</p>
@@ -354,7 +426,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <button class="tl-toggle" type="button" data-timeline aria-controls="timeline-detail-1">
 <span class="tl-date">12 ИЮНЯ 2026</span><span class="tl-name">Something is Inside Your House...</span>
 <span class="tl-desc">Verity возвращается. Пустые деревни, исчезнувший друг и дом, из которого не получается выбраться.</span>
-<span class="tl-open"><span class="tl-action">Нажми, чтобы прочитать описание</span><span class="tl-chevron">⌄</span></span>
+<span class="tl-open"><span class="tl-action">Открыть описание в отдельном окне ↗</span><span class="tl-chevron">⌄</span></span>
 </button>
 <div class="tl-details" id="timeline-detail-1" hidden>
 <p>Во второй части ThatMob понимает, что Verity был рядом гораздо дольше, чем казалось. Он приглашает друга Twixxel, чтобы разобраться с происходящим, но деревни оказываются пустыми, каждый путь ведёт обратно домой, а Twixxel бесследно исчезает. Verity продолжает улыбаться, будто ничего необычного не происходит.</p>
@@ -366,7 +438,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <button class="tl-toggle" type="button" data-timeline aria-controls="timeline-detail-2">
 <span class="tl-date">17 ИЮНЯ 2026</span><span class="tl-name">Появление Falsity</span>
 <span class="tl-desc">xqree представляет синюю вариацию Verity — Falsity.</span>
-<span class="tl-open"><span class="tl-action">Нажми, чтобы прочитать описание</span><span class="tl-chevron">⌄</span></span>
+<span class="tl-open"><span class="tl-action">Открыть описание в отдельном окне ↗</span><span class="tl-chevron">⌄</span></span>
 </button>
 <div class="tl-details" id="timeline-detail-2" hidden>
 <p>В видео xqree скачивает мод Verity, но вместо знакомого персонажа встречает Falsity. Сначала тот кажется бесполезным, потому что отвечает неправильно, однако вскоре становится понятно: в мире уже происходит что-то странное. Это отдельная история и первое появление Falsity в серии автора xqree.</p>
@@ -378,7 +450,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <button class="tl-toggle" type="button" data-timeline aria-controls="timeline-detail-3">
 <span class="tl-date">8 ИЮЛЯ 2026</span><span class="tl-name">Something Won't Let You Leave...</span>
 <span class="tl-desc">Третья часть основной истории: попытка ThatMob найти выход из ловушки Verity.</span>
-<span class="tl-open"><span class="tl-action">Нажми, чтобы прочитать описание</span><span class="tl-chevron">⌄</span></span>
+<span class="tl-open"><span class="tl-action">Открыть описание в отдельном окне ↗</span><span class="tl-chevron">⌄</span></span>
 </button>
 <div class="tl-details" id="timeline-detail-3" hidden>
 <p>В заключительной части ThatMob строит способ выбраться и начинает верить, что план наконец сработает. Но каждый провод и каждый расчёт приводят к одной и той же мысли: выход мог быть частью ловушки с самого начала. Эпизод завершает основную сюжетную линию Minecraft Verity Series.</p>
@@ -390,7 +462,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <button class="tl-toggle" type="button" data-timeline aria-controls="timeline-detail-4">
 <span class="tl-date">12 ИЮЛЯ 2026</span><span class="tl-name">VERITY — полнометражная компиляция</span>
 <span class="tl-desc">Три части истории собраны в один полнометражный фильм от ThatMob.</span>
-<span class="tl-open"><span class="tl-action">Нажми, чтобы прочитать описание</span><span class="tl-chevron">⌄</span></span>
+<span class="tl-open"><span class="tl-action">Открыть описание в отдельном окне ↗</span><span class="tl-chevron">⌄</span></span>
 </button>
 <div class="tl-details" id="timeline-detail-4" hidden>
 <p>ThatMob выпускает официальную полнометражную версию VERITY, объединяющую историю в один фильм. В описании видео отдельно отмечены голос Verity — JustWhispy — и участники съёмок Twixxel и GroxLive. Это удобный способ посмотреть всю основную историю подряд.</p>
@@ -402,7 +474,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <button class="tl-toggle" type="button" data-timeline aria-controls="timeline-detail-5">
 <span class="tl-date">АВГУСТ 2026</span><span class="tl-name">Расширение фанатской вселенной</span>
 <span class="tl-desc">Фанаты придумывают альтернативные образы и собственные версии персонажей.</span>
-<span class="tl-open"><span class="tl-action">Нажми, чтобы прочитать описание</span><span class="tl-chevron">⌄</span></span>
+<span class="tl-open"><span class="tl-action">Открыть описание в отдельном окне ↗</span><span class="tl-chevron">⌄</span></span>
 </button>
 <div class="tl-details" id="timeline-detail-5" hidden>
 <p>После появления Falsity сообщество начинает активнее придумывать собственные вариации персонажей по мотивам Verity. В фанатских подборках и работах встречаются названия вроде Cruelity и Lovity. Их внешний вид, характер и даже сам статус могут различаться: это не обязательно официальные персонажи оригинальной истории.</p>
@@ -413,7 +485,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <button class="tl-toggle" type="button" data-timeline aria-controls="timeline-detail-6">
 <span class="tl-date">СЕНТЯБРЬ 2026</span><span class="tl-name">Verity в фанатской культуре</span>
 <span class="tl-desc">Фанатские арты, мемы, анимации и короткие видео продолжают расширять сообщество.</span>
-<span class="tl-open"><span class="tl-action">Нажми, чтобы прочитать описание</span><span class="tl-chevron">⌄</span></span>
+<span class="tl-open"><span class="tl-action">Открыть описание в отдельном окне ↗</span><span class="tl-chevron">⌄</span></span>
 </button>
 <div class="tl-details" id="timeline-detail-6" hidden>
 <p>Образ жёлтого улыбающегося шара становится узнаваемым за пределами оригинальных видео. Поклонники делают рисунки, анимации, мемы и собственные истории, а альтернативные формы получают разные дизайны. Этот этап отражает развитие фанатского творчества вокруг персонажа, а не отдельный официальный эпизод.</p>
@@ -424,7 +496,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #aebdca;outline-offset:3p
 <button class="tl-toggle" type="button" data-timeline aria-controls="timeline-detail-7">
 <span class="tl-date">ОКТЯБРЬ 2026</span><span class="tl-name">Модификации и аддоны Minecraft</span>
 <span class="tl-desc">Сообщество переносит образы Verity в модификации и аддоны Minecraft.</span>
-<span class="tl-open"><span class="tl-action">Нажми, чтобы прочитать описание</span><span class="tl-chevron">⌄</span></span>
+<span class="tl-open"><span class="tl-action">Открыть описание в отдельном окне ↗</span><span class="tl-chevron">⌄</span></span>
 </button>
 <div class="tl-details" id="timeline-detail-7" hidden>
 <p>Вокруг персонажа продолжают развиваться модификации и аддоны для разных редакций Minecraft. Они позволяют встречать Verity в игровых мирах, экспериментировать с его образами и создавать собственные сценарии. Содержимое и доступность таких проектов зависят от конкретного автора и версии игры.</p>
