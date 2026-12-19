@@ -249,12 +249,13 @@ const timelineEvents=[
 ];
 function openTimelineEvent(index){
 const event=timelineEvents[index];if(!event)return;
-let body='<p><b>'+event.date+'</b></p><p style="margin-top:10px">'+event.desc+'</p>';
+let body='<p><b>'+event.date+'</b></p>';
 if(typeof event.episode==='number'){
 const ep=episodes[event.episode];
-body+='<p style="margin-top:14px"><b>Описание эпизода</b></p><p style="margin-top:6px">'+ep.desc+'</p><p style="margin-top:18px"><a href="'+ep.url+'" target="_blank" rel="noopener" style="color:#ffd83d">'+ep.linkLabel+' ↗</a></p>';
-}else if(event.url){
-body+='<p style="margin-top:18px"><a href="'+event.url+'" target="_blank" rel="noopener" style="color:#ffd83d">'+event.linkLabel+' ↗</a></p>';
+body+='<p style="margin-top:10px">'+ep.desc+'</p><p style="margin-top:18px"><a href="'+ep.url+'" target="_blank" rel="noopener" style="color:#ffd83d">'+ep.linkLabel+' ↗</a></p>';
+}else{
+body+='<p style="margin-top:10px">'+event.desc+'</p>';
+if(event.url)body+='<p style="margin-top:18px"><a href="'+event.url+'" target="_blank" rel="noopener" style="color:#ffd83d">'+event.linkLabel+' ↗</a></p>';
 }
 openModal(event.title,body);
 }
