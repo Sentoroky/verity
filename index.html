@@ -499,6 +499,100 @@ h1{text-shadow:0 0 24px rgba(255,215,55,.28),0 10px 50px rgba(255,177,30,.14)!im
 .author-link:hover{transform:translateY(-5px);border-color:rgba(255,216,61,.55);box-shadow:0 16px 38px rgba(0,0,0,.32),0 0 20px rgba(255,216,61,.09)}
 .author-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
+
+
+/* Timeline interaction refinement — visual styling only */
+#timeline .tl-item {
+  transform: translateZ(0);
+  transform-origin: center;
+  transition:
+    transform .46s cubic-bezier(.16, 1, .3, 1),
+    border-color .36s ease,
+    background .36s ease,
+    box-shadow .46s cubic-bezier(.16, 1, .3, 1);
+}
+#timeline .tl-item::before {
+  transition:
+    transform .42s cubic-bezier(.16, 1, .3, 1),
+    background-color .32s ease,
+    box-shadow .42s cubic-bezier(.16, 1, .3, 1);
+}
+#timeline .tl-item:hover::before {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 6px rgba(170, 185, 198, .1), 0 0 16px rgba(177, 195, 211, .22);
+}
+#timeline .tl-toggle {
+  border-radius: 10px;
+  transform: translateZ(0);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), opacity .22s ease;
+}
+#timeline .tl-toggle:active {
+  transform: scale(.994);
+  opacity: .96;
+}
+#timeline .tl-item:has(.tl-toggle:active) {
+  transform: translateY(-1px) scale(.992);
+  border-color: rgba(177, 195, 211, .4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2), 0 0 0 1px rgba(177, 195, 211, .05) inset;
+}
+#timeline .tl-item:focus-within {
+  border-color: rgba(177, 195, 211, .3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+#timeline .tl-toggle:focus-visible {
+  outline: 2px solid rgba(190, 207, 220, .8);
+  outline-offset: 7px;
+}
+#timeline .tl-open {
+  transition: color .3s ease, letter-spacing .3s ease, transform .38s cubic-bezier(.16, 1, .3, 1);
+}
+#timeline .tl-toggle:hover .tl-open {
+  color: #e2eaf0;
+  letter-spacing: .45px;
+}
+#timeline .tl-chevron {
+  display: inline-block;
+  transition: transform .42s cubic-bezier(.16, 1, .3, 1), color .3s ease;
+}
+#timeline .tl-toggle:hover .tl-chevron {
+  transform: translateY(2px);
+}
+#timeline .tl-toggle:active .tl-chevron {
+  transform: translateY(3px) scale(.92);
+}
+
+/* A softer entrance for the timeline detail window */
+#modal {
+  transition: opacity .34s cubic-bezier(.22, .61, .36, 1);
+}
+#modal .modal-box {
+  transition:
+    transform .44s cubic-bezier(.16, 1, .3, 1),
+    opacity .34s ease,
+    width .28s ease;
+}
+#modal.open .window-content {
+  animation: timelineWindowContentIn .4s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes timelineWindowContentIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #timeline .tl-item,
+  #timeline .tl-item::before,
+  #timeline .tl-toggle,
+  #timeline .tl-open,
+  #timeline .tl-chevron,
+  #modal,
+  #modal .modal-box,
+  #modal.open .window-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
