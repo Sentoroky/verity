@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERITY — Хронология и Формы</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #08080c;
+    color: #e8e8e8;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .bg-glow {
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  header h1 {
+    font-size: 3.5em;
+    font-weight: 800;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(255,215,0,0.3);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+  }
+  header .sub {
+    color: #666;
+    font-size: 0.95em;
+    margin-top: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    color: #ffd700;
+    font-size: 1.3em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 50px 0 25px;
+    padding-left: 15px;
+    border-left: 4px solid #ffd700;
+    text-shadow: 0 0 15px rgba(255,215,0,0.3);
+  }
+  /* ХРОНОЛОГИЯ */
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #ffd700, #ffd70044, transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #12121a, #0e0e14);
+    border-radius: 14px;
+    border: 1px solid #222;
+    transition: 0.3s;
+  }
+  .tl-item:hover {
+    border-color: #ffd70055;
+    box-shadow: 0 0 25px rgba(255,215,0,0.08);
+    transform: translateX(4px);
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffd700;
+    box-shadow: 0 0 12px #ffd700;
+  }
+  .tl-date {
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-size: 1.05em;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    color: #999;
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+  /* АВТОРЫ */
+  .authors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .author-card {
+    background: linear-gradient(145deg, #12121a, #0a0a10);
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.3s;
+  }
+  .author-card:hover {
+    border-color: #ffd70055;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .author-card .name {
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 1.05em;
+    margin-bottom: 4px;
+  }
+  .author-card .role {
+    color: #888;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .author-card .what {
+    color: #bbb;
+    font-size: 0.88em;
+    line-height: 1.5;
+  }
+  /* КНОПКИ ВЕРСИЙ */
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+  .btn {
+    padding: 11px 22px;
+    border-radius: 50px;
+    border: 1.5px solid #ffd70055;
+    background: #12121a;
+    color: #ffd700;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  .btn:hover {
+    background: #ffd70015;
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255,215,0,0.15);
+  }
+  .btn.active {
+    background: #ffd700;
+    color: #08080c;
+    border-color: #ffd700;
+    box-shadow: 0 0 30px rgba(255,215,0,0.35);
+  }
+  /* ПАНЕЛЬ */
+  .panel {
+    background: linear-gradient(145deg, #12121a, #0a0a10);
+    border: 1px solid #2a2a35;
+    border-radius: 20px;
+    padding: 30px 35px;
+    min-height: 240px;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+  }
+  .panel h2 {
+    color: #ffd700;
+    font-size: 1.7em;
+    margin-bottom: 6px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.2);
+  }
+  .panel .tag {
+    display: inline-block;
+    background: #ffd70018;
+    color: #ffd700;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.78em;
+    border: 1px solid #ffd70033;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .panel .desc {
+    color: #c0c0c0;
+    line-height: 1.7;
+    font-size: 0.98em;
+    margin-bottom: 20px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-top: 1px solid #222;
+    padding-top: 18px;
+  }
+  .stat {
+    background: #0e0e14;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-left: 3px solid #ffd700;
+  }
+  .stat .label {
+    font-size: 0.7em;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .stat .value {
+    font-size: 0.98em;
+    color: #fff;
+    font-weight: 600;
+  }
+  .footer-note {
+    text-align: center;
+    color: #444;
+    font-size: 0.8em;
+    margin-top: 50px;
+    line-height: 1.6;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 2.2em; letter-spacing: 3px; }
+    .panel { padding: 22px 18px; }
+    .stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="container">
+
+  <header>
+    <h1>VERITY</h1>
+    <div class="sub">Хронология · Авторы · Формы</div>
+  </header>
+
+  <!-- ХРОНОЛОГИЯ -->
+  <div class="section-title">Хронология</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">30 мая 2026</div>
+      <div class="tl-title">Первый эпизод «Something is Knocking at Your Door...»</div>
+      <div class="tl-desc">ThatMob выпускает первую часть хоррор-серии про Verity. Жёлтый смайлик-помощник впервые появляется на YouTube [citation:13].</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">12 июня 2026</div>
+      <div class="tl-title">Второй эпизод «Something is Inside Your House...»</div>
+      <div class="tl-desc">Verity становится всё более одержимым. Серия набирает обороты .</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">17 июня 2026</div>
+      <div class="tl-title">Появление Falsity</div>
+      <div class="tl-desc">Ютубер xqree выпускает видео «The Verity Mod had a SEQUEL», где представляет синюю версию — Falsity. Видео набирает 2.3 млн просмотров [citation:1][citation:7].</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">8 июля 2026</div>
+      <div class="tl-title">Финал серии «Something Won't Let You Leave...»</div>
+      <div class="tl-desc">Третий и последний эпизод. История ThatMob и Verity получает мрачное завершение [citation:13].</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">12 июля 2026</div>
+      <div class="tl-title">Полнометражная компиляция</div>
+      <div class="tl-desc">Все три эпизода собирают в фильм «VERITY [FULL MINECRAFT MOVIE]». К сентябрю он набирает более 23 млн просмотров [citation:11][citation:13].</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Август 2026</div>
+      <div class="tl-title">Взрыв популярности вариантов</div>
+      <div class="tl-desc">TikTok наводняют видео с Falsity, Cruelity, Lovity. Ролики @cubixtube и @nathanlivemc набирают по 8–10 млн просмотров [citation:1].</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Сентябрь 2026</div>
+      <div class="tl-title">Verity становится мемом</div>
+      <div class="tl-desc">Слова с суффиксом «-ity» и жёлтые смайлики становятся триггерами для ассоциаций с Verity. Фанатские арты, анимации, Roblox-контент [citation:1].</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Октябрь 2026</div>
+      <div class="tl-title">Моды и аддоны</div>
+      <div class="tl-desc">Bedrock-аддон от PnTMC превышает 4.9 млн загрузок. Java-мод от VarmiteYT — более 800 тыс. [citation:11].</div>
+    </div>
+  </div>
+
+  <!-- АВТОРЫ -->
+  <div class="section-title">Авторы</div>
+  <div class="authors-grid">
+    <div class="author-card">
+      <div class="name">ThatMob</div>
+      <div class="role">Создатель оригинала</div>
+      <div class="what">Канадский ютубер, придумал Verity и снял серию «Something». Первый эпизод вышел 30 мая 2026 [citation:13].</div>
+    </div>
+    <div class="author-card">
+      <div class="name">JustWhispy</div>
+      <div class="role">Голос Verity</div>
+      <div class="what">Озвучил Verity в оригинальной серии. Его голос стал узнаваемым для фанатов [citation:3].</div>
+    </div>
+    <div class="author-card">
+      <div class="name">xqree</div>
+      <div class="role">Создатель Falsity</div>
+      <div class="what">Ютубер, который 17 июня 2026 выпустил видео с синей версией Verity — Falsity. Это положило начало волне вариантов [citation:1][citation:7].</div>
+    </div>
+    <div class="author-card">
+      <div class="name">PnTMC</div>
+      <div class="role">Разработчик Bedrock-аддона</div>
+      <div class="what">Создал Verity: Bedrock Edition — один из самых популярных модов. Более 4.9 млн загрузок [citation:2][citation:11].</div>
+    </div>
+    <div class="author-card">
+      <div class="name">VarmiteYT</div>
+      <div class="role">Разработчик Java-мода</div>
+      <div class="what">Создал Verity JE — Java Edition мод, официально поддержанный ThatMob [citation:11].</div>
+    </div>
+    <div class="author-card">
+      <div class="name">Horror Skunx</div>
+      <div class="role">Автор песни</div>
+      <div class="what">Сочинил песню «It's Me, It's Verity», которая набрала более 30 млн просмотров [citation:13].</div>
+    </div>
+  </div>
+
+  <!-- ФОРМЫ -->
+  <div class="section-title">Формы и варианты</div>
+  <div class="buttons" id="buttons"></div>
+  <div class="panel" id="panel"></div>
+
+  <div class="footer-note">
+    Данные собраны из открытых источников (Know Your Meme, Wikipedia, CurseForge, Grokipedia).<br>
+    Рост и описания могут различаться в зависимости от версии мода или фанатской интерпретации.
+  </div>
+
+</div>
+
+<script>
+const data = {
+  verity: {
+    name: "Verity (Оригинал)",
+    tag: "Жёлтый смайлик · ThatMob",
+    desc: "Плавающий жёлтый шар-смайлик, который представляет себя как «персонального помощника». Изначально дружелюбный и всезнающий, но постепенно становится одержимым, жутким и агрессивным. В финале превращается в высокого худого монстра.",
+    height: "Шар: ~50 см в диаметре. Монстр: ~6.5 м (21.3 фута) [citation:3][citation:6]",
+    form: "Плавающий жёлтый шар → высокий худой гуманоид с длинными руками"
+  },
+  falsity: {
+    name: "Falsity",
+    tag: "Синий · ложь · xqree",
+    desc: "Синяя версия Verity, связанная с обманом и вводящей в заблуждение информацией. Создана ютубером xqree 17 июня 2026. Второй по значимости вариант после оригинала.",
+    height: "Нет точных данных (визуально сопоставим с оригиналом)",
+    form: "Синий плавающий смайлик"
+  },
+  cruelty: {
+    name: "Cruelity",
+    tag: "Красный · жестокость",
+    desc: "Тёмно-красная версия с агрессивным характером. Враждебен по отношению к Verity и игроку. Часто изображается в мрачных тонах.",
+    height: "Нет точных данных",
+    form: "Красный/тёмный плавающий смайлик"
+  },
+  lovity: {
+    name: "Lovity",
+    tag: "Розовый · любовь",
+    desc: "Розовая версия, сосредоточенная на привязанности и романтике. Менее агрессивна, но всё ещё часть «мультивселенной Verity».",
+    height: "Нет точных данных",
+    form: "Розовый плавающий смайлик"
+  },
+  curiosity: {
+    name: "Curiosity",
+    tag: "Любопытство",
+    desc: "Вариант, связанный с любопытством. Упоминается в списках форм Verity для Minecraft PE наряду с другими.",
+    height: "Нет точных данных",
+    form: "Плавающий смайлик (цвет не уточняется)"
+  },
+  antiverity: {
+    name: "Anti Verity",
+    tag: "Анти-версия",
+    desc: "Аддон-версия, противопоставленная оригинальному Verity. Встречается в сборках модов для Bedrock Edition.",
+    height: "Нет точных данных",
+    form: "Вариант с изменённым дизайном"
+  },
+  rarity: {
+    name: "Rarity",
+    tag: "Редкая форма",
+    desc: "Редкая версия Verity, упоминаемая в мультивселенной модов. Отличается от остальных по цвету и поведению.",
+    height: "Нет точных данных",
+    form: "Плавающий смайлик (редкий вариант)"
+  },
+  monster: {
+    name: "Monster Form (True Form)",
+    tag: "Финальная форма",
+    desc: "Истинная форма Verity. Высокий худой гуманоид с неестественно длинными руками, бледной желтовато-коричневой кожей, человеческими зубами и пустыми чёрными глазницами. Очень быстрый и агрессивный.",
+    height: "~6.5 м (21.3 фута) [citation:3][citation:6]",
+    form: "Высокий худой гуманоид-монстр"
+  }
+};
+
+const buttonsEl = document.getElementById('buttons');
+const panelEl = document.getElementById('panel');
+
+function render(key) {
+  const d = data[key];
+  if (!d) return;
+  panelEl.innerHTML = `
+    <h2>${d.name}</h2>
+    <span class="tag">${d.tag}</span>
+    <p class="desc">${d.desc}</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="label">Рост / размер</div>
+        <div class="value">${d.height}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Форма</div>
+        <div class="value">${d.form}</div>
+      </div>
+    </div>
+  `;
+}
+
+Object.keys(data).forEach(key => {
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.textContent = data[key].name;
+  btn.onclick = () => {
+    document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(key);
+  };
+  buttonsEl.appendChild(btn);
+});
+
+document.querySelector('.btn').classList.add('active');
+render('verity');
+</script>
+</body>
+</html>
