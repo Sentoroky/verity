@@ -42,6 +42,10 @@ h1:after{color:var(--red);transform:translateX(2px);clip-path:inset(65% 0 0 0);o
 .tl-date{color:var(--gold);font-size:.76rem;letter-spacing:1.5px;font-weight:800;margin-bottom:5px}
 .tl-name{font-weight:700;margin-bottom:5px}
 .tl-desc{color:#99958d;font-size:.9rem;line-height:1.55}
+.tl-item[role="button"]{cursor:pointer;outline:none}
+.tl-item[role="button"]:focus-visible{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,216,61,.16)}
+.tl-open{display:inline-block;color:var(--gold);font-size:.77rem;margin-top:10px;letter-spacing:.3px}
+.tl-item:hover .tl-open{color:#fff1b0}
 .episodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
 .episode{padding:21px;cursor:pointer;transition:.25s}
 .ep-index{color:var(--gold);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
@@ -99,16 +103,16 @@ h1:after{color:var(--red);transform:translateX(2px);clip-path:inset(65% 0 0 0);o
 <section class="hero"><div><div class="hero-kicker">Something is watching you</div><h1 data-text="VERITY">VERITY</h1><div class="hero-sub">The truth behind the smile</div><div class="hero-line"></div><div class="hero-note">DON'T TRUST THE SMILE · MINECRAFT HORROR ARCHIVE</div></div></section>
 
 <section class="section" id="timeline">
-<div class="section-head"><h2 class="section-title">Хронология</h2><p class="section-sub">Основные события истории Verity и сообщества</p></div>
-<div class="timeline">
-<article class="tl-item panel"><div class="tl-date">30 МАЯ 2026</div><div class="tl-name">Something is Knocking at Your Door...</div><p class="tl-desc">Первый эпизод серии ThatMob. Игрок получает загадочный мод с Verity — жёлтым летающим смайликом, который представляется дружелюбным персональным помощником. К финалу становится ясно, что за улыбкой скрывается нечто опасное.</p></article>
-<article class="tl-item panel"><div class="tl-date">12 ИЮНЯ 2026</div><div class="tl-name">Something is Inside Your House...</div><p class="tl-desc">Во второй части Verity снова появляется рядом с ThatMob. Его поведение становится навязчивее, а ThatMob привлекает Twixxel, чтобы разобраться с происходящим.</p></article>
-<article class="tl-item panel"><div class="tl-date">17 ИЮНЯ 2026</div><div class="tl-name">Появление Falsity</div><p class="tl-desc">Вокруг истории появляется Falsity — синяя вариация персонажа, связанная с видео xqree. Так начинают распространяться альтернативные образы Verity.</p></article>
-<article class="tl-item panel"><div class="tl-date">8 ИЮЛЯ 2026</div><div class="tl-name">Something Won't Let You Leave...</div><p class="tl-desc">Выходит третья часть — финал основной истории ThatMob о Verity. Она завершает сюжетную линию Something.</p></article>
-<article class="tl-item panel"><div class="tl-date">12 ИЮЛЯ 2026</div><div class="tl-name">VERITY — полнометражная компиляция</div><p class="tl-desc">Три части истории объединяются в одну длинную версию, которую удобнее пересматривать как цельный фильм.</p></article>
-<article class="tl-item panel"><div class="tl-date">АВГУСТ 2026</div><div class="tl-name">Расширение фанатской вселенной</div><p class="tl-desc">Появляются фанатские варианты и собственные трактовки персонажа. В обсуждениях и творчестве сообщества встречаются названия вроде Cruelity и Lovity.</p></article>
-<article class="tl-item panel"><div class="tl-date">СЕНТЯБРЬ 2026</div><div class="tl-name">Verity в фанатской культуре</div><p class="tl-desc">Персонаж получает новую волну внимания в коротких видео, мемах, фанатских артах и анимациях. Жёлтый смайлик становится узнаваемым символом серии.</p></article>
-<article class="tl-item panel"><div class="tl-date">ОКТЯБРЬ 2026</div><div class="tl-name">Модификации и аддоны Minecraft</div><p class="tl-desc">Сообщество продолжает выпускать модификации и аддоны, переносящие Verity и связанные с ним образы в разные версии Minecraft.</p></article>
+<div class="section-head"><h2 class="section-title">Хронология</h2><p class="section-sub">Нажми на событие, чтобы открыть подробности и материалы</p></div>
+<div class="timeline" id="timelineList">
+<article class="tl-item panel" role="button" tabindex="0" data-timeline="0" aria-label="Открыть подробности первого эпизода"><div class="tl-date">30 МАЯ 2026</div><div class="tl-name">Something is Knocking at Your Door...</div><p class="tl-desc">Первое появление Verity. Загадочный жёлтый помощник оказывается не таким дружелюбным, как кажется.</p><span class="tl-open">Открыть событие ↗</span></article>
+<article class="tl-item panel" role="button" tabindex="0" data-timeline="1" aria-label="Открыть подробности второго эпизода"><div class="tl-date">12 ИЮНЯ 2026</div><div class="tl-name">Something is Inside Your House...</div><p class="tl-desc">Verity возвращается, а ThatMob зовёт Twixxel на помощь. В доме происходит нечто странное.</p><span class="tl-open">Открыть событие ↗</span></article>
+<article class="tl-item panel" role="button" tabindex="0" data-timeline="2" aria-label="Открыть событие о Falsity"><div class="tl-date">17 ИЮНЯ 2026</div><div class="tl-name">Появление Falsity</div><p class="tl-desc">В сообществе появляется синяя вариация Verity, связанная с видео xqree.</p><span class="tl-open">Открыть событие ↗</span></article>
+<article class="tl-item panel" role="button" tabindex="0" data-timeline="3" aria-label="Открыть подробности третьего эпизода"><div class="tl-date">8 ИЮЛЯ 2026</div><div class="tl-name">Something Won't Let You Leave...</div><p class="tl-desc">Финальная часть основной истории ThatMob о Verity.</p><span class="tl-open">Открыть событие ↗</span></article>
+<article class="tl-item panel" role="button" tabindex="0" data-timeline="4" aria-label="Открыть подробности полнометражной компиляции"><div class="tl-date">12 ИЮЛЯ 2026</div><div class="tl-name">VERITY — полнометражная компиляция</div><p class="tl-desc">Три части истории объединяются в одну длинную версию.</p><span class="tl-open">Открыть событие ↗</span></article>
+<article class="tl-item panel" role="button" tabindex="0" data-timeline="5" aria-label="Открыть событие о фанатских вариантах"><div class="tl-date">АВГУСТ 2026</div><div class="tl-name">Расширение фанатской вселенной</div><p class="tl-desc">Сообщество создаёт новые трактовки и варианты персонажа, включая фанатские концепты.</p><span class="tl-open">Открыть событие ↗</span></article>
+<article class="tl-item panel" role="button" tabindex="0" data-timeline="6" aria-label="Открыть событие о фанатском творчестве"><div class="tl-date">СЕНТЯБРЬ 2026</div><div class="tl-name">Verity в фанатской культуре</div><p class="tl-desc">Арты, мемы, анимации и короткие видео продолжают расширять сообщество вокруг персонажа.</p><span class="tl-open">Открыть событие ↗</span></article>
+<article class="tl-item panel" role="button" tabindex="0" data-timeline="7" aria-label="Открыть событие о модификациях Minecraft"><div class="tl-date">ОКТЯБРЬ 2026</div><div class="tl-name">Модификации и аддоны Minecraft</div><p class="tl-desc">Появляются новые способы встретить Verity в разных версиях Minecraft.</p><span class="tl-open">Открыть событие ↗</span></article>
 </div></section>
 
 <section class="section" id="episodes">
@@ -128,7 +132,7 @@ h1:after{color:var(--red);transform:translateX(2px);clip-path:inset(65% 0 0 0);o
 </section>
 
 <section class="section" id="partners"><div class="section-head"><h2 class="section-title">Партнёры</h2><p class="section-sub">Проекты, которые поддерживают друг друга</p></div><div class="partners">
-<a class="partner panel" href="https://magenta-jean-82.tiiny.site/" target="_blank" rel="noopener noreferrer"><span><strong>Magenta Jean</strong><small>Перейти на сайт нашего партнёра</small></span><span class="arrow">↗</span></a>
+<a class="partner panel" href="https://fhrughuirhgcmvfbkth-alt.github.io/veriti.com/" target="_blank" rel="noopener noreferrer"><span><strong>Magenta Jean</strong><small>Перейти на сайт нашего партнёра</small></span><span class="arrow">↗</span></a>
 <a class="partner panel" href="https://github.com/Sentoroky/verity" target="_blank" rel="noopener noreferrer"><span><strong>VERITY на GitHub</strong><small>Исходный код и обновления проекта</small></span><span class="arrow">↗</span></a>
 </div></section>
 
@@ -227,11 +231,38 @@ const variantEl=document.getElementById('variants');
 forms.forEach(function(form){const btn=document.createElement('button');btn.className='variant panel';btn.innerHTML='<strong>'+form.name+'</strong><span>'+form.tag+'</span>';btn.addEventListener('click',function(){openModal(form.name,'<img src="media/'+form.file+'" alt="'+form.name+'"><p>'+form.desc+'</p><p style="margin-top:12px"><b>Размер:</b> '+form.size+'</p><p style="margin-top:8px"><b>Форма:</b> '+form.shape+'</p>')});variantEl.appendChild(btn)});
 
 const episodes=[
-{title:'Something is Knocking at Your Door...',date:'30 мая 2026',desc:'ThatMob получает загадочный мод от анонимного отправителя. Внутри — Verity, жёлтый смайлик-шар, который представляется как персональный AI-помощник. Сначала он кажется дружелюбным и всезнающим, но постепенно начинает вести себя странно. В конце ThatMob видит его монструозную форму и получает предупреждение о том, что нечто приближается.',url:'https://www.youtube.com/watch?v=hGBROjRqyDM',linkLabel:'Смотреть первый эпизод на YouTube'},
-{title:'Something is Inside Your House...',date:'12 июня 2026',desc:'Verity возвращается в обычной форме и делает вид, будто всё в порядке. Но его поведение становится всё более собственническим и тревожным. ThatMob зовёт Twixxel на помощь, чтобы вместе разобраться, что происходит внутри дома.',url:'https://www.youtube.com/@ThatMob',linkLabel:'Открыть канал ThatMob'},
-{title:"Something Won't Let You Leave...",date:'8 июля 2026',desc:'Третья и заключительная часть основной серии. События приводят историю ThatMob и Verity к мрачному финалу. Этот эпизод завершает основную сюжетную линию Something.',url:'https://www.youtube.com/@ThatMob',linkLabel:'Открыть канал ThatMob'}
+{title:'Something is Knocking at Your Door...',date:'30 мая 2026',desc:'ThatMob получает загадочный мод от анонимного отправителя. Внутри — Verity, жёлтый смайлик-шар, который представляется как персональный AI-помощник. Сначала он кажется дружелюбным и всезнающим, но постепенно начинает вести себя странно. В конце ThatMob видит его монструозную форму и получает предупреждение о том, что нечто приближается.',url:'https://www.youtube.com/watch?v=hGBROjRqyDM',linkLabel:'Смотреть эпизод 1 на YouTube'},
+{title:'Something is Inside Your House...',date:'12 июня 2026',desc:'Verity возвращается в обычной форме, но его поведение становится всё более собственническим и тревожным. ThatMob приглашает Twixxel, чтобы проверить Verity, однако ситуация выходит из-под контроля: друг исчезает, а из дома, кажется, нет выхода.',url:'https://www.youtube.com/watch?v=PtZVmOWw1Xs',linkLabel:'Смотреть эпизод 2 на YouTube'},
+{title:"Something Won't Let You Leave...",date:'8 июля 2026',desc:'Третья и заключительная часть основной серии. ThatMob пытается построить путь к спасению и выбраться из ловушки, но каждый шаг приводит к новой правде о Verity. Эпизод завершает основную сюжетную линию Something.',url:'https://www.youtube.com/watch?v=8utcF9Azbxo',linkLabel:'Смотреть эпизод 3 на YouTube'}
 ];
 document.querySelectorAll('[data-episode]').forEach(function(card){card.addEventListener('click',function(){const ep=episodes[Number(card.dataset.episode)];openModal(ep.title,'<p><b>'+ep.date+'</b></p><p style="margin-top:10px">'+ep.desc+'</p><p style="margin-top:18px"><a href="'+ep.url+'" target="_blank" rel="noopener" style="color:#ffd83d">'+ep.linkLabel+' ↗</a></p>')})});
+
+const timelineEvents=[
+{title:episodes[0].title,date:'30 мая 2026',desc:episodes[0].desc,episode:0},
+{title:episodes[1].title,date:'12 июня 2026',desc:episodes[1].desc,episode:1},
+{title:'Появление Falsity',date:'17 июня 2026',desc:'Вокруг Verity появляется синяя вариация — Falsity. С ней связывают видео автора xqree, которое помогло популяризировать альтернативные версии персонажа.',url:'https://www.youtube.com/@xqree',linkLabel:'Открыть канал xqree'},
+{title:episodes[2].title,date:'8 июля 2026',desc:episodes[2].desc,episode:2},
+{title:'VERITY — полнометражная компиляция',date:'12 июля 2026',desc:'Полнометражная компиляция объединяет три части истории в один просмотр. Это удобный способ посмотреть сюжет целиком.',url:'https://www.youtube.com/@ThatMob',linkLabel:'Открыть канал ThatMob'},
+{title:'Расширение фанатской вселенной',date:'Август 2026',desc:'Фанаты придумывают и рисуют альтернативные версии Verity. Некоторые названия и дизайны относятся к фанатским концептам, поэтому они не обязательно являются официальным каноном.'},
+{title:'Verity в фанатской культуре',date:'Сентябрь 2026',desc:'Вокруг персонажа продолжают появляться арты, мемы, анимации и короткие видео.'},
+{title:'Модификации и аддоны Minecraft',date:'Октябрь 2026',desc:'Сообщество выпускает и обновляет модификации и аддоны, посвящённые Verity для разных версий Minecraft.'}
+];
+function openTimelineEvent(index){
+const event=timelineEvents[index];if(!event)return;
+let body='<p><b>'+event.date+'</b></p><p style="margin-top:10px">'+event.desc+'</p>';
+if(typeof event.episode==='number'){
+const ep=episodes[event.episode];
+body+='<p style="margin-top:14px"><b>Описание эпизода</b></p><p style="margin-top:6px">'+ep.desc+'</p><p style="margin-top:18px"><a href="'+ep.url+'" target="_blank" rel="noopener" style="color:#ffd83d">'+ep.linkLabel+' ↗</a></p>';
+}else if(event.url){
+body+='<p style="margin-top:18px"><a href="'+event.url+'" target="_blank" rel="noopener" style="color:#ffd83d">'+event.linkLabel+' ↗</a></p>';
+}
+openModal(event.title,body);
+}
+document.querySelectorAll('[data-timeline]').forEach(function(card){
+const activate=function(){openTimelineEvent(Number(card.dataset.timeline))};
+card.addEventListener('click',activate);
+card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+});
 
 const modal=document.getElementById('modal'),modalContent=document.getElementById('modalContent');
 function openModal(title,body){modalContent.innerHTML='<h2 id="modalTitle">'+title+'</h2>'+body;modal.classList.add('open');document.body.style.overflow='hidden'}
