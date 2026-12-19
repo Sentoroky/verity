@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-labelledby="title desc">
+  <title id="title">Verity</title><desc id="desc">Original fan-made glitch illustration of Verity.</desc>
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#29231a"/><stop offset="1" stop-color="#07080d"/></radialGradient>
+    <radialGradient id="orb" cx="32%" cy="24%" r="75%"><stop stop-color="#fff1a0"/><stop offset=".58" stop-color="#ffd22e"/><stop offset="1" stop-color="#8e5c00"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="17" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip"><circle cx="350" cy="340" r="205"/></clipPath>
+  </defs>
+  <rect width="700" height="700" fill="url(#bg)"/>
+  <g opacity=".18" stroke="#ffeaa0" stroke-width="2"><path d="M0 120H700M0 230H700M0 470H700M0 590H700"/><path d="M130 0V700M570 0V700"/></g>
+  <circle cx="350" cy="340" r="250" fill="none" stroke="#ffd22e" stroke-opacity=".35" stroke-width="3"/>
+  <circle cx="350" cy="340" r="228" fill="none" stroke="#fff1a0" stroke-opacity=".2" stroke-dasharray="8 18" stroke-width="3"/>
+  <circle cx="350" cy="340" r="205" fill="url(#orb)" filter="url(#glow)"/>
+  <g clip-path="url(#clip)">
+    <path d="M105 235H595V254H105ZM105 406H595V420H105ZM105 470H595V479H105Z" fill="#ffeaa0" opacity=".17"/>
+    <path d="M110 300H405V314H110ZM300 355H630V365H300Z" fill="#8e5c00" opacity=".35"/>
+    <g fill="#090a0d" opacity=".9">
+      <ellipse cx="273" cy="302" rx="25" ry="38"/><ellipse cx="427" cy="302" rx="25" ry="38"/>
+    </g>
+    <path d="M265 405Q350 485 435 405" fill="none" stroke="#090a0d" stroke-width="19" stroke-linecap="round"/>
+    <path d="M100 365H600" stroke="#ffeaa0" stroke-width="5" opacity=".65"/>
+    <path d="M170 180l340 330M510 180L190 500" stroke="#ffeaa0" stroke-width="3" opacity=".1"/>
+  </g>
+  <g fill="#ffeaa0" opacity=".8"><rect x="78" y="155" width="38" height="7"/><rect x="578" y="505" width="54" height="8"/><rect x="520" y="132" width="12" height="38"/><rect x="154" y="555" width="9" height="48"/></g>
+  <g fill="none" stroke="#ffd22e" stroke-width="4" opacity=".8"><path d="M70 95h100v8H70zM530 595h100v8H530z"/><path d="M85 610l25-25 25 25"/></g>
+  <g fill="#ffeaa0" opacity=".55"><rect x="0" y="338" width="700" height="4"/><rect x="0" y="343" width="700" height="2" opacity=".4"/></g>
+</svg>
