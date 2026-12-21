@@ -1259,6 +1259,13 @@ h1 {
   .hero h1 .verity-letter { transition:none!important; }
 }
 
+
+/* Hidden music easter egg on the main VERITY title */
+.verity-easter-egg{color:inherit;text-decoration:none;cursor:pointer;display:inline-block;transition:transform .28s ease,text-shadow .28s ease,filter .28s ease}
+.verity-easter-egg:hover{transform:scale(1.025);text-shadow:0 0 28px rgba(255,216,61,.38);filter:brightness(1.08)}
+.verity-easter-egg:active{transform:scale(.985)}
+.verity-easter-egg:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:4px}
+
 </style>
 </head>
 <body>
@@ -1268,7 +1275,7 @@ h1 {
 <a href="#timeline">Хронология</a><a href="#episodes">Эпизоды</a><a href="#media">Архив</a><a href="#partners">Контакты</a><a href="#authors">Авторы</a>
 </nav></header>
 <main id="top">
-<section class="hero"><div><div class="hero-kicker">Something is watching you</div><h1 data-text="VERITY">VERITY</h1><div class="hero-sub">The truth behind the smile</div><div class="hero-line"></div><div class="hero-note">DON'T TRUST THE SMILE · MINECRAFT HORROR ARCHIVE</div></div></section>
+<section class="hero"><div><div class="hero-kicker">Something is watching you</div><h1 data-text="VERITY"><a class="verity-easter-egg" href="https://www.youtube.com/watch?v=J7NFL-eOxiQ" target="_blank" rel="noopener noreferrer" aria-label="Секретная ссылка: VILLIAN, madk1d — ДИНАСТИЯ" title=" ">VERITY</a></h1><div class="hero-sub">The truth behind the smile</div><div class="hero-line"></div><div class="hero-note">DON'T TRUST THE SMILE · MINECRAFT HORROR ARCHIVE</div></div></section>
 
 <section class="section" id="timeline">
 <div class="section-head"><h2 class="section-title">Хронология</h2><p class="section-sub">Каждая запись раскрывается нажатием: описание, контекст и оригинальные видео</p></div>
