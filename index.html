@@ -1266,6 +1266,14 @@ h1 {
 .verity-easter-egg:active{transform:scale(.985)}
 .verity-easter-egg:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:4px}
 
+
+/* Mobile touch reliability: decorative layers never intercept taps */
+#bgCanvas,.bg-overlay,body:after{pointer-events:none!important}
+.site{position:relative;z-index:3}
+.topbar{z-index:30}
+.topbar a,.verity-easter-egg,.tl-toggle,.episode,.author-link,.media-card,.variant,.partner{touch-action:manipulation}
+.verity-easter-egg{position:relative;z-index:4}
+
 </style>
 </head>
 <body>
@@ -1950,16 +1958,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
 (function(){
   const title = document.querySelector('.hero h1[data-text="VERITY"]');
   if(!title) return;
-  const original = title.textContent.trim();
-  title.setAttribute('aria-label',original);
-  title.textContent = '';
+  /* Animate the letters INSIDE the anchor, never replace the anchor itself. */
+  const target = title.querySelector('.verity-easter-egg') || title;
+  const original = target.textContent.trim();
+  target.setAttribute('aria-label',original);
+  target.textContent = '';
   const letters = Array.from(original).map(function(char,index){
     const span = document.createElement('span');
     span.className = 'verity-letter';
     span.textContent = char;
     span.setAttribute('aria-hidden','true');
     span.dataset.index = String(index);
-    title.appendChild(span);
+    target.appendChild(span);
     return span;
   });
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
